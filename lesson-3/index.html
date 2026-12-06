@@ -1,0 +1,1491 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LCS_3RD QTR_LESSON 3_My Career Advancement Plan_STUDENT COPY</title>
+<meta name="description" content="Animated Life and Career Skills Lesson 3 deck: career advancement (training, coaching, mentoring, promotion) and the responsibilities of employers, with one 20-item quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Albert+Sans:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Shared base for the LCS Lesson 2 and Lesson 3 decks: a 1920x1080 stage scaled to the window.
+   Editorial look: Newsreader serif headlines, Hanken Grotesk body, DM Mono labels, double-bezel cards.
+   Each theme file sets the palette (--paper, --ink, --night, --c1..--c6) and its own motifs.
+   Readability floor: nothing that carries content is set under 40px. */
+:root {
+  --serif: "Newsreader", "Iowan Old Style", Georgia, serif;
+  --sans: "Hanken Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "DM Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --sway: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  --thud: cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; background: var(--night); color: var(--ink); overflow: hidden; font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 4px solid var(--c3); outline-offset: 4px; }
+
+/* ---------- stage ---------- */
+.stage-wrap { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); bottom: env(safe-area-inset-bottom, 0px); overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform: translate(-50%, -50%) scale(var(--s, 0.5)); border-radius: 6px; overflow: hidden; background: var(--paper); box-shadow: 0 40px 140px -40px rgba(0, 0, 0, 0.8); }
+.stage::after { content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 30; opacity: 0.06; mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+.slide { position: absolute; inset: 0; visibility: hidden; overflow: hidden; }
+.slide.active { visibility: visible; }
+.slide.light { background: var(--paper); color: var(--ink); }
+.slide.dark { background: var(--night); color: var(--on); }
+.fx { position: absolute; inset: 0; width: 1920px; height: 1080px; pointer-events: none; z-index: 0; }
+.frame { position: absolute; inset: 0; z-index: 1; padding: 56px 72px 108px; display: flex; flex-direction: column; gap: 28px; }
+.slide h1, .slide h2, .slide h3, .slide p, .slide ul, .slide ol { margin: 0; }
+.notes { display: none; }
+
+/* transitions */
+.slide.enter-fade-f, .slide.enter-fade-b { animation: fadeIn 0.9s var(--ease) both; }
+.slide.leave-fade-f, .slide.leave-fade-b { visibility: visible; animation: fadeOut 0.6s var(--ease) both; }
+.slide.enter-rise-f { animation: riseIn 1s var(--ease) both; }
+.slide.enter-rise-b { animation: fadeIn 0.9s var(--ease) both; }
+.slide.leave-rise-f, .slide.leave-rise-b { visibility: visible; animation: fadeOut 0.7s var(--ease) both; }
+.slide.enter-page-f { animation: pageIn 1s var(--ease) both; transform-origin: 0 50%; }
+.slide.enter-page-b { animation: fadeIn 0.9s var(--ease) both; }
+.slide.leave-page-f { visibility: visible; animation: pageOut 0.9s var(--ease) both; }
+.slide.leave-page-b { visibility: visible; animation: fadeOut 0.7s var(--ease) both; }
+@keyframes fadeIn { from { opacity: 0; transform: scale(1.015); filter: blur(8px); } to { opacity: 1; transform: none; filter: none; } }
+@keyframes fadeOut { from { opacity: 1; } to { opacity: 0; } }
+@keyframes riseIn { from { transform: translateY(100%); } to { transform: none; } }
+@keyframes pageIn { from { transform: translateX(42%) rotate(2.5deg); opacity: 0; box-shadow: -60px 0 120px rgba(0, 0, 0, 0.35); } to { transform: none; opacity: 1; box-shadow: none; } }
+@keyframes pageOut { from { transform: none; opacity: 1; } to { transform: translateX(-12%) scale(0.96); opacity: 0; } }
+
+/* builds: visible unless the script has taken over */
+[data-build] { transition: opacity 0.9s var(--ease), transform 1s var(--ease), filter 0.9s var(--ease); transition-delay: calc(var(--i, 0) * 110ms); }
+.js [data-build]:not(.shown) { opacity: 0; transform: translateY(48px); filter: blur(12px); }
+.js [data-build][data-fx="pop"]:not(.shown) { transform: scale(0.82); filter: blur(6px); }
+.js [data-build][data-fx="fade"]:not(.shown) { transform: none; }
+.js [data-build][data-fx="left"]:not(.shown) { transform: translateX(-90px); }
+.js [data-build][data-fx="right"]:not(.shown) { transform: translateX(90px); }
+.js [data-build][data-fx="drop"]:not(.shown) { transform: translateY(-70px) rotate(calc(var(--rot, 0deg) * -2)); }
+.js [data-build][data-fx="stamp"]:not(.shown) { transform: scale(2.3) rotate(-22deg); filter: blur(4px); }
+.js [data-build][data-fx="none"]:not(.shown) { opacity: 1; transform: none; filter: none; }
+[data-build][data-fx="pop"], [data-build][data-fx="drop"] { transition-timing-function: var(--ease), var(--spring), var(--ease); }
+[data-build][data-fx="stamp"] { transition: opacity 0.25s var(--ease), transform 0.55s var(--thud), filter 0.4s var(--ease); }
+.instant, .instant * { transition: none !important; animation: none !important; }
+
+/* ---------- type ---------- */
+.mega { font: 700 200px/0.9 var(--serif); letter-spacing: -0.035em; }
+.h1 { font: 680 128px/0.98 var(--serif); letter-spacing: -0.03em; text-wrap: balance; }
+.h2 { font: 650 84px/1.02 var(--serif); letter-spacing: -0.022em; text-wrap: balance; }
+.h3 { font: 650 56px/1.08 var(--serif); letter-spacing: -0.012em; text-wrap: balance; }
+.lead { font: 500 52px/1.3 var(--sans); text-wrap: pretty; }
+.body { font: 500 46px/1.32 var(--sans); text-wrap: pretty; }
+.small { font: 500 40px/1.35 var(--sans); text-wrap: pretty; }
+.light .lead, .light .body, .light .small { color: var(--ink-2); }
+.dark .lead, .dark .body, .dark .small { color: var(--on-2); }
+em { font-style: italic; font-family: var(--serif); font-weight: 650; }
+.light em { color: var(--c1); } .dark em { color: var(--c3l); }
+b, strong { font-weight: 750; }
+.light b, .light strong { color: var(--ink); } .dark b, .dark strong { color: var(--on); }
+.eyebrow { display: inline-flex; align-self: flex-start; align-items: center; gap: 14px; padding: 12px 24px 12px 20px; border-radius: 999px; font: 500 28px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; white-space: nowrap; }
+.light .eyebrow { color: var(--ink-2); background: rgba(0, 0, 0, 0.035); box-shadow: inset 0 0 0 1.5px var(--rule); }
+.dark .eyebrow { color: var(--on-2); background: rgba(255, 255, 255, 0.05); box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.12); }
+.eyebrow i { width: 12px; height: 12px; border-radius: 50%; background: var(--c1); animation: breathe 2s var(--sway) infinite alternate; }
+.dark .eyebrow i { background: var(--c3l); }
+@keyframes breathe { from { opacity: 0.35; transform: scale(0.75); } to { opacity: 1; transform: scale(1.15); } }
+.foot { position: absolute; left: 72px; right: 72px; bottom: 40px; z-index: 2; display: flex; justify-content: space-between; align-items: center; font: 500 26px/1 var(--mono); letter-spacing: 0.06em; pointer-events: none; font-variant-numeric: tabular-nums; }
+.light .foot { color: var(--ink-3); } .dark .foot { color: var(--on-3); }
+.ic { width: 1em; height: 1em; fill: currentColor; stroke: currentColor; stroke-width: 0; flex: none; }
+
+/* slide header: big serif title left, label pill right */
+.hd { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.hd .h2 { flex: 1; min-width: 0; }
+.hd .eyebrow { align-self: center; }
+
+/* ---------- double-bezel cards ---------- */
+.card { position: relative; border-radius: 38px; padding: 8px; min-width: 0; }
+.card > .core { position: relative; height: 100%; border-radius: 30px; padding: 34px 40px; display: flex; flex-direction: column; gap: 16px; }
+.light .card { background: rgba(0, 0, 0, 0.035); box-shadow: 0 0 0 1px var(--rule), 0 46px 90px -60px rgba(30, 30, 40, 0.45); }
+.light .card > .core { background: var(--core); box-shadow: inset 0 1px 1px #FFFFFF; }
+.dark .card { background: rgba(255, 255, 255, 0.035); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 50px 100px -60px rgba(0, 0, 0, 0.9); }
+.dark .card > .core { background: linear-gradient(160deg, rgba(255, 255, 255, 0.075), rgba(255, 255, 255, 0.025)); box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.10); }
+.k1 { --c: var(--c1); --cl: var(--c1l); } .k2 { --c: var(--c2); --cl: var(--c2l); } .k3 { --c: var(--c3); --cl: var(--c3l); }
+.k4 { --c: var(--c4); --cl: var(--c4l); } .k5 { --c: var(--c5); --cl: var(--c5l); } .k6 { --c: var(--c6); --cl: var(--c6l); }
+.light .card.tint > .core { background: color-mix(in oklab, var(--c) 9%, var(--core)); }
+.dark .card.tint > .core { background: linear-gradient(160deg, color-mix(in oklab, var(--cl) 18%, transparent), rgba(255, 255, 255, 0.03)); }
+
+/* layout helpers */
+.split { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 56px; align-items: stretch; }
+.split.wl { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+.split.wr { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+.split.w3 { grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); }
+.stack { display: flex; flex-direction: column; gap: 26px; min-width: 0; min-height: 0; }
+.fill { flex: 1; min-height: 0; }
+.grid { flex: 1; min-height: 0; display: grid; gap: 24px; grid-auto-rows: minmax(0, 1fr); }
+.g2 { grid-template-columns: repeat(2, minmax(0, 1fr)); } .g3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } .g4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.center { align-items: center; justify-content: center; text-align: center; }
+.chips { display: flex; flex-wrap: wrap; gap: 16px; }
+.chip { display: inline-flex; align-items: center; gap: 14px; padding: 16px 30px; border-radius: 999px; font: 650 40px/1.05 var(--sans); }
+.light .chip { background: color-mix(in oklab, var(--c, var(--ink)) 10%, transparent); color: color-mix(in oklab, var(--c, var(--ink)) 85%, black); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c, var(--ink)) 30%, transparent); }
+.dark .chip { background: color-mix(in oklab, var(--cl, #fff) 14%, transparent); color: var(--cl, var(--on)); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--cl, #fff) 35%, transparent); }
+.chip .ic { width: 44px; height: 44px; }
+
+/* icon badge */
+.badge { flex: none; width: 96px; height: 96px; border-radius: 30px; display: grid; place-items: center; }
+.badge .ic { width: 56px; height: 56px; }
+.light .badge { background: color-mix(in oklab, var(--c) 14%, var(--core)); color: var(--c); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--c) 28%, transparent); }
+.dark .badge { background: color-mix(in oklab, var(--cl) 16%, transparent); color: var(--cl); box-shadow: inset 0 0 0 1.5px color-mix(in oklab, var(--cl) 34%, transparent); }
+
+/* bullet list with drawn markers */
+.ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 20px; }
+.ul li { position: relative; padding-left: 50px; font: 500 46px/1.3 var(--sans); text-wrap: pretty; }
+.ul li::before { content: ""; position: absolute; left: 6px; top: 0.5em; width: 20px; height: 20px; border-radius: 6px; transform: rotate(45deg); background: var(--c, var(--c1)); }
+.light .ul li { color: var(--ink-2); } .dark .ul li { color: var(--on-2); }
+.ul.tight li { font-size: 42px; }
+.ul.big li { font-size: 52px; } .ul.big { gap: 30px; }
+
+/* row list: key | text */
+.rows { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 20px; }
+.row > .core { flex-direction: row; align-items: center; gap: 40px; padding: 26px 40px; }
+.row .key { flex: none; width: 360px; display: flex; flex-direction: column; gap: 6px; }
+.row .key .t { font: 650 50px/1.04 var(--serif); letter-spacing: -0.01em; color: var(--c); }
+.dark .row .key .t { color: var(--cl); }
+.row .key .n { font: 700 72px/1 var(--serif); letter-spacing: -0.02em; color: var(--ink); }
+.dark .row .key .n { color: var(--on); }
+.row .txt { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.row .txt p { font: 500 42px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.dark .row .txt p { color: var(--on); }
+.row .txt .why { font: italic 600 40px/1.25 var(--serif); color: var(--c); }
+.dark .row .txt .why { color: var(--cl); }
+.row .rule { flex: none; align-self: stretch; width: 3px; border-radius: 3px; background: color-mix(in oklab, var(--c) 40%, transparent); }
+
+/* ---------- divider ---------- */
+.div { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 80px; }
+.div .no { font: 300 460px/0.8 var(--serif); letter-spacing: -0.06em; color: transparent; -webkit-text-stroke: 3px color-mix(in oklab, var(--c3l) 70%, transparent); }
+.div .stack { gap: 34px; }
+.div .h1 { font-size: 120px; }
+.div .lead { max-width: 1100px; }
+
+/* ---------- timer ---------- */
+.timer > .core { align-items: center; justify-content: center; text-align: center; gap: 22px !important; }
+.ring-wrap { position: relative; width: 280px; height: 280px; }
+.ring { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring circle { fill: none; stroke-width: 10; }
+.ring .track { stroke: var(--rule); }
+.ring .prog { stroke: var(--c, var(--c2)); stroke-linecap: round; stroke-dasharray: 326.73; stroke-dashoffset: 0; }
+.digits { position: absolute; inset: 0; display: grid; place-items: center; font: 700 80px/1 var(--serif); color: var(--ink); font-variant-numeric: tabular-nums; }
+.dark .digits { color: var(--on); }
+.timer .lab { font: 650 40px/1.15 var(--sans); color: var(--ink-2); }
+.t-btns { display: flex; gap: 16px; }
+.timer .ic-pause { display: none; } .timer.running .ic-pause { display: block; } .timer.running .ic-play { display: none; }
+.timer.done .ring-wrap { animation: pulse 1.2s var(--sway) infinite alternate; }
+@keyframes pulse { from { transform: scale(0.97); } to { transform: scale(1.04); } }
+
+/* island buttons with nested trailing icon */
+.pill { display: inline-flex; align-items: center; gap: 18px; padding: 10px 10px 10px 32px; border: 0; border-radius: 999px; background: var(--ink); color: var(--paper); font: 700 34px/1 var(--sans); cursor: pointer; transition: transform 0.5s var(--ease), opacity 0.4s var(--ease); }
+.pill:active { transform: scale(0.98); }
+.pill .pi { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(255, 255, 255, 0.16); transition: transform 0.5s var(--spring); }
+.pill:hover .pi { transform: translate(3px, -2px) scale(1.06); }
+.pill .pi .ic { width: 28px; height: 28px; }
+.pill.ghost { padding: 12px 30px; background: rgba(0, 0, 0, 0.05); color: var(--ink); box-shadow: inset 0 0 0 2px var(--rule); font-size: 32px; }
+.pill.ghost .ic { width: 30px; height: 30px; }
+.pill:disabled { opacity: 0.35; cursor: default; }
+.dark .pill { background: var(--on); color: var(--night); }
+.dark .pill.ghost { background: rgba(255, 255, 255, 0.06); color: var(--on); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.14); }
+
+/* ---------- quiz ---------- */
+.quiz { flex: 1; display: flex; flex-direction: column; gap: 22px; min-height: 0; }
+.qstage { position: relative; flex: 1; min-height: 0; }
+.qz { position: absolute; inset: 0; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translateX(60px); pointer-events: none; transition: opacity 0.6s var(--ease), transform 0.8s var(--ease); }
+.qz.on { opacity: 1; transform: none; pointer-events: auto; }
+.qn { display: flex; align-items: center; gap: 18px; font: 500 30px/1 var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); }
+.qn .part { padding: 10px 18px; border-radius: 999px; color: var(--c); background: color-mix(in oklab, var(--c) 12%, transparent); }
+.qq { font: 650 58px/1.18 var(--serif); letter-spacing: -0.012em; text-wrap: pretty; }
+.opts { flex: 1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 20px; min-height: 0; }
+.qz.long .opts { grid-template-columns: minmax(0, 1fr); }
+.qz.many .opts { gap: 14px 20px; }
+.opt { display: flex; align-items: center; gap: 24px; padding: 16px 30px; border: 0; border-radius: 30px; background: var(--core); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(20, 30, 40, 0.5); color: var(--ink); text-align: left; font: 550 46px/1.18 var(--sans); cursor: pointer; transition: transform 0.5s var(--ease), background 0.5s var(--ease), opacity 0.5s var(--ease), box-shadow 0.5s var(--ease); }
+.qz.many .opt { font-size: 40px; padding: 8px 24px; gap: 20px; border-radius: 24px; }
+.opt:hover { transform: translateY(-3px); }
+.opt .L { flex: none; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; background: rgba(0, 0, 0, 0.06); font: 700 40px/1 var(--serif); }
+.qz.many .opt .L { width: 62px; height: 62px; font-size: 36px; }
+.answered .opt { cursor: default; }
+.answered .opt:not(.right):not(.wrong):not(.pick) { opacity: 0.42; }
+.opt.right { background: color-mix(in oklab, var(--ok) 14%, var(--core)); box-shadow: 0 0 0 4px var(--ok); } .opt.right .L { background: var(--ok); color: #FFF; }
+.opt.wrong { background: color-mix(in oklab, var(--no) 12%, var(--core)); box-shadow: 0 0 0 4px var(--no); } .opt.wrong .L { background: var(--no); color: #FFF; }
+.opt.pick { box-shadow: 0 0 0 4px var(--c5); } .opt.pick .L { background: var(--c5); color: #FFF; }
+.qbar { display: flex; align-items: center; gap: 18px; }
+.qdots { display: flex; flex-wrap: wrap; gap: 10px; margin-right: auto; max-width: 1180px; }
+.qdots i { width: 18px; height: 18px; border-radius: 50%; background: var(--rule); box-shadow: inset 0 0 0 1.5px rgba(0, 0, 0, 0.12); transition: transform 0.5s var(--spring), background 0.4s var(--ease); }
+.qdots i.p1 { box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--c3) 60%, transparent); }
+.qdots i.seen { background: var(--ok); box-shadow: none; } .qdots i.on { background: var(--ink); transform: scale(1.4); box-shadow: none; }
+
+/* ---------- answer key ---------- */
+.ans { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: 14px; }
+.ans .card { padding: 6px; border-radius: 30px; } .ans .card > .core { border-radius: 24px; }
+.ans .card > .core { flex-direction: row; align-items: center; justify-content: space-between; padding: 8px 30px; }
+.ans .no { font: 600 42px/1 var(--sans); color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.ans .let { font: 700 84px/1 var(--serif); color: var(--c); }
+.ans .let sup { font-size: 40px; vertical-align: top; margin-left: 2px; }
+
+
+/* ---------- shared slide patterns (both decks) ---------- */
+/* ---------- competency + lesson flow ---------- */
+.comp { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 44px; }
+.comp blockquote { margin: 0; font: 600 96px/1.06 var(--serif); letter-spacing: -0.025em; text-wrap: balance; max-width: 1650px; }
+.comp blockquote::before { content: "\201C"; display: block; height: 0.55em; font-size: 1.6em; line-height: 1; color: var(--c1); }
+.flow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 22px; }
+.flow .card > .core { padding: 26px 28px; gap: 14px; }
+.flow .no { font: 500 30px/1 var(--mono); color: var(--c); letter-spacing: 0.08em; }
+.flow .t { font: 650 40px/1.12 var(--sans); color: var(--ink); }
+.flow .ic { width: 54px; height: 54px; color: var(--c); }
+
+.facts .card > .core { gap: 14px; padding: 30px 36px; }
+.facts .top { display: flex; align-items: center; gap: 20px; }
+.facts .badge { width: 80px; height: 80px; border-radius: 24px; } .facts .badge .ic { width: 46px; height: 46px; }
+.facts .t { font: 650 50px/1.05 var(--serif); color: var(--c); }
+.facts p { font: 500 42px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+
+/* rows: title on top, icon beside the key figure */
+.row .key { width: 380px; gap: 12px; }
+.row .key .t { font-size: 48px; }
+.row .key .n { display: flex; align-items: center; gap: 16px; font-size: 64px; }
+.row .key .n.w { font-size: 50px; }
+.row .key .ic { width: 56px; height: 56px; color: var(--c); }
+
+.ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; counter-reset: s; }
+.ol li { position: relative; padding-left: 88px; min-height: 64px; font: 500 44px/1.28 var(--sans); color: var(--ink); counter-increment: s; text-wrap: pretty; }
+.ol li::before { content: counter(s); position: absolute; left: 0; top: -4px; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 700 36px/1 var(--serif); color: #FFF; background: var(--c, var(--c1)); }
+
+/* ---------- closing ---------- */
+.end { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; text-align: center; }
+.end .mega { padding-top: 30px; }
+.dark .end .mega em { color: var(--c3l); }
+
+/* ---------- chrome: progress bar, island, panels ---------- */
+.bar { position: fixed; left: 0; right: 0; top: env(safe-area-inset-top, 0px); height: 3px; z-index: 30; pointer-events: none; }
+.bar-fill { height: 100%; width: 100%; transform-origin: left; transform: scaleX(0); background: linear-gradient(90deg, var(--c1), var(--c3), var(--c2)); transition: transform 0.8s var(--ease); }
+.island { position: fixed; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom, 0px)); z-index: 30; display: flex; align-items: center; gap: 2px; padding: 6px; border-radius: 999px; background: var(--glass); color: #F4F1EA; backdrop-filter: blur(22px) saturate(1.4); -webkit-backdrop-filter: blur(22px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 24px 50px -24px rgba(0, 0, 0, 0.7); transform: translateX(-50%); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+.island.idle { opacity: 0; transform: translate(-50%, 14px); pointer-events: none; }
+.island button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: transparent; display: grid; place-items: center; cursor: pointer; transition: background 0.4s var(--ease), transform 0.4s var(--ease); }
+.island button:hover { background: rgba(255, 255, 255, 0.1); }
+.island button:active { transform: scale(0.94); }
+.island button .ic { width: 21px; height: 21px; }
+.island .sep { width: 1px; height: 22px; background: rgba(255, 255, 255, 0.18); margin: 0 4px; }
+.counter { min-width: 66px; text-align: center; font: 500 13px/1 var(--mono); letter-spacing: 0.06em; font-variant-numeric: tabular-nums; }
+.panel { position: fixed; z-index: 40; right: 14px; top: calc(14px + env(safe-area-inset-top, 0px)); bottom: calc(76px + env(safe-area-inset-bottom, 0px)); width: min(440px, calc(100vw - 28px)); display: flex; flex-direction: column; border-radius: 26px; background: var(--glass); color: #F4F1EA; backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12), 0 30px 60px -30px rgba(0, 0, 0, 0.7); transform: translateX(calc(100% + 40px)); transition: transform 0.7s var(--ease); }
+.panel.open { transform: none; }
+.panel.left { right: auto; left: 14px; transform: translateX(calc(-100% - 40px)); }
+.panel.left.open { transform: none; }
+.panel-head { display: flex; justify-content: space-between; align-items: center; padding: 16px 16px 10px 22px; font: 500 12px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: rgba(244, 241, 234, 0.7); }
+.panel-head button { width: 34px; height: 34px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, 0.08); display: grid; place-items: center; cursor: pointer; }
+.panel-head .ic { width: 18px; height: 18px; }
+.panel-body { flex: 1; overflow-y: auto; padding: 4px 22px 22px; font: 400 15px/1.6 var(--sans); white-space: pre-wrap; }
+.panel-body h4 { margin: 0 0 8px; font: 650 20px/1.3 var(--serif); white-space: normal; }
+.sorter { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 2px; white-space: normal; }
+.sorter button { width: 100%; display: flex; gap: 12px; align-items: baseline; padding: 9px 10px; border: 0; border-radius: 12px; background: transparent; text-align: left; font: 500 14px/1.35 var(--sans); cursor: pointer; }
+.sorter button:hover { background: rgba(255, 255, 255, 0.08); }
+.sorter button.cur { background: rgba(255, 255, 255, 0.16); font-weight: 700; }
+.sorter .no { min-width: 22px; opacity: 0.6; font-variant-numeric: tabular-nums; }
+.sorter .sec { display: block; padding: 12px 10px 4px; font: 500 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; opacity: 0.6; }
+.kbhint { position: fixed; left: 50%; bottom: calc(70px + env(safe-area-inset-bottom, 0px)); z-index: 30; transform: translateX(-50%); padding: 9px 16px; border-radius: 999px; background: var(--glass); color: #F4F1EA; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.12); font: 500 12px/1 var(--sans); white-space: nowrap; transition: opacity 0.8s var(--ease); max-width: calc(100vw - 32px); overflow: hidden; text-overflow: ellipsis; }
+.kbhint.gone { opacity: 0; pointer-events: none; }
+@media (max-width: 520px) { .kbhint { display: none; } .island button { width: 36px; height: 36px; } .counter { min-width: 54px; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
+
+/* LCS Lesson 3 "Ascent": silver-white and deep indigo (soft structuralism), Archivo expanded + Albert Sans + JetBrains Mono.
+   Motifs: a rising staircase, letter tiles that fly into place, coaching/mentoring ellipses that slide together,
+   a career-map path that draws itself, and a staircase worksheet. Pillar colours: training teal, coaching violet,
+   mentoring amber, promotion tangerine. */
+:root {
+  --serif: "Archivo", ui-sans-serif, system-ui, -apple-system, sans-serif; /* display face; name kept for the shared base */
+  --sans: "Albert Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  --paper: #F1F2F6; --paper-2: #E6E8F0; --core: #FFFFFF;
+  --ink: #15172E; --ink-2: #454A66; --ink-3: #7C819B; --rule: rgba(21, 23, 46, 0.10);
+  --night: #0E1023; --night-2: #181B36; --on: #F1F2F8; --on-2: #BFC3DA; --on-3: #858AA6;
+  --c1: #E0532A; --c1l: #FF9B74;
+  --c2: #0C8C86; --c2l: #52D9CF;
+  --c3: #6A4FD6; --c3l: #B6A6FF;
+  --c4: #B87D07; --c4l: #F6C75C;
+  --c5: #2E61DE; --c5l: #8FB1FF;
+  --c6: #BE3F6C; --c6l: #F59CBD;
+  --ok: var(--c2); --no: var(--c1);
+  --glass: rgba(14, 16, 35, 0.84);
+  color-scheme: light;
+}
+
+/* ---------- type: expanded grotesk headlines, marker-highlight emphasis ---------- */
+.mega, .h1, .h2, .h3, .div .no { font-stretch: 112%; }
+.mega { font-weight: 820; letter-spacing: -0.04em; }
+.h1 { font-weight: 800; letter-spacing: -0.035em; }
+.h2 { font-weight: 780; letter-spacing: -0.03em; }
+.h3 { font-weight: 760; letter-spacing: -0.02em; }
+.div .no { font-weight: 300; }
+em { font-style: normal; font-family: inherit; font-weight: 800; }
+.light em { color: var(--c1); background: linear-gradient(transparent 64%, color-mix(in oklab, var(--c1) 20%, transparent) 64%); }
+.dark em { color: var(--c4l); background: none; }
+.eyebrow { font-weight: 500; }
+.light .card { background: rgba(255, 255, 255, 0.55); box-shadow: 0 0 0 1px rgba(21, 23, 46, 0.06), 0 50px 100px -56px rgba(46, 61, 140, 0.32); }
+.cap { font: 500 30px/1 var(--mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--c, var(--ink-3)); }
+.sub-lead { font: 500 44px/1.25 var(--sans); color: var(--ink-2); text-wrap: pretty; }
+@keyframes grow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ---------- backgrounds ---------- */
+.slide.light { background:
+  radial-gradient(55% 60% at 100% 0%, rgba(46, 97, 222, 0.11), transparent 70%),
+  radial-gradient(45% 55% at 0% 100%, rgba(224, 83, 42, 0.08), transparent 70%),
+  var(--paper); }
+.slide.light::before, .slide.dark::before { content: ""; position: absolute; right: -30px; bottom: -30px; width: 640px; height: 540px; pointer-events: none; background-repeat: no-repeat; background-size: contain; }
+.slide.light::before { opacity: 0.06; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 540'><path d='M0 540 V440 H160 V330 H320 V220 H480 V110 H640' fill='none' stroke='%2315172E' stroke-width='16' stroke-linejoin='round'/></svg>"); }
+.slide.dark { background:
+  radial-gradient(50% 60% at 85% 12%, rgba(106, 79, 214, 0.40), transparent 70%),
+  radial-gradient(45% 55% at 8% 92%, rgba(12, 140, 134, 0.34), transparent 70%),
+  radial-gradient(32% 42% at 58% 104%, rgba(224, 83, 42, 0.24), transparent 70%),
+  var(--night); }
+.slide.dark::before { opacity: 0.08; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 640 540'><path d='M0 540 V440 H160 V330 H320 V220 H480 V110 H640' fill='none' stroke='%23F1F2F8' stroke-width='16' stroke-linejoin='round'/></svg>"); }
+
+/* ---------- title staircase ---------- */
+.l3a-title { flex: 1; display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); align-items: center; gap: 30px; }
+.l3a-title .stack { gap: 34px; }
+.l3a-title .h1 { font-size: 136px; line-height: 0.95; }
+.stairs { position: relative; width: 820px; height: 720px; justify-self: center; }
+.stairs .stp { position: absolute; bottom: 0; width: 190px; border-radius: 28px 28px 10px 10px; display: flex; justify-content: center; padding-top: 28px; transform-origin: 50% 100%;
+  background: linear-gradient(180deg, var(--cl), var(--c)); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4), 0 40px 70px -36px rgba(0, 0, 0, 0.7); }
+.stairs .stp span { writing-mode: vertical-rl; transform: rotate(180deg); font: 800 46px/1 var(--serif); font-stretch: 112%; letter-spacing: 0.01em; color: var(--night); }
+.stairs .s1 { left: 0; height: 230px; } .stairs .s2 { left: 210px; height: 350px; } .stairs .s3 { left: 420px; height: 470px; } .stairs .s4 { left: 630px; height: 590px; }
+.js .stairs:not(.shown) .stp { transform: scaleY(0); }
+.stairs.shown .stp { animation: grow 0.9s var(--spring) both; animation-delay: calc(var(--k) * 150ms + 250ms); }
+.stairs .flag { position: absolute; left: 676px; bottom: 600px; width: 110px; height: 110px; color: var(--c1l); transform-origin: 18% 92%; animation: wave 2.4s var(--sway) infinite alternate; }
+.stairs .flag .ic { width: 100%; height: 100%; }
+@keyframes wave { from { transform: rotate(-6deg); } to { transform: rotate(5deg); } }
+.stairs .hop { position: absolute; left: 0; bottom: 0; width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center; color: var(--night); background: var(--on); box-shadow: 0 16px 30px -10px rgba(0, 0, 0, 0.6);
+  transform: translate(57px, -246px); animation: hop 7s var(--sway) 1.4s infinite; }
+.stairs .hop .ic { width: 46px; height: 46px; }
+@keyframes hop {
+  0%, 12% { transform: translate(57px, -246px); opacity: 1; }
+  22%, 34% { transform: translate(267px, -366px); }
+  44%, 56% { transform: translate(477px, -486px); }
+  66%, 88% { transform: translate(687px, -606px); opacity: 1; }
+  96% { transform: translate(687px, -606px); opacity: 0; }
+  100% { transform: translate(57px, -246px); opacity: 0; }
+}
+
+/* ---------- jumble ---------- */
+.jum { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 18px; }
+.jum .card > .core { flex-direction: row; align-items: center; gap: 34px; padding: 14px 34px; }
+.jum .rn { flex: none; width: 70px; font: 800 64px/1 var(--serif); font-stretch: 112%; color: var(--ink-3); }
+.scr { flex: 1; display: flex; align-items: center; gap: 30px; min-width: 0; }
+.letters { display: flex; gap: 12px; }
+.lt { width: 106px; height: 120px; border-radius: 22px; display: grid; place-items: center; font: 800 76px/1 var(--serif); font-stretch: 112%; color: var(--ink); background: var(--paper-2);
+  box-shadow: inset 0 -6px 0 rgba(21, 23, 46, 0.08); transition: background 0.6s var(--ease), color 0.6s var(--ease), box-shadow 0.6s var(--ease); }
+.scr.solved .lt { background: var(--c); color: #FFF; box-shadow: inset 0 -6px 0 rgba(0, 0, 0, 0.16); transition-delay: calc(var(--j) * 60ms + 600ms); }
+.scr .pic { margin-left: auto; width: 100px; height: 100px; border-radius: 30px; display: grid; place-items: center; color: var(--c); background: color-mix(in oklab, var(--c) 12%, var(--core));
+  opacity: 0; transform: scale(0.4) rotate(-20deg); transition: opacity 0.5s var(--ease) 1.2s, transform 0.8s var(--spring) 1.2s; }
+.scr .pic .ic { width: 60px; height: 60px; }
+.scr.solved .pic { opacity: 1; transform: none; }
+
+.jum-ol { gap: 30px; } .jum-ol li { font-size: 58px; padding-left: 96px; min-height: 72px; } .jum-ol li::before { width: 72px; height: 72px; font-size: 40px; }
+
+/* ---------- guide questions ---------- */
+.gq .card > .core { gap: 22px; padding: 40px 42px; }
+.gq .n { font: 800 128px/0.9 var(--serif); font-stretch: 116%; color: var(--c); }
+.gq p { font: 600 62px/1.2 var(--sans); color: var(--ink); text-wrap: pretty; }
+
+/* ---------- think ahead ---------- */
+.think { flex: 1; display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 70px; }
+.think .bulb { width: 380px; height: 380px; border-radius: 50%; display: grid; place-items: center; color: var(--c4l);
+  background: radial-gradient(circle, rgba(246, 199, 92, 0.30), rgba(246, 199, 92, 0) 68%); animation: pulse 2.6s var(--sway) infinite alternate; }
+.think .bulb .ic { width: 210px; height: 210px; }
+.think .stack { gap: 36px; }
+.think .q { font: 780 104px/1.02 var(--serif); font-stretch: 108%; letter-spacing: -0.03em; color: var(--on); text-wrap: balance; }
+
+/* ---------- pillars overview ---------- */
+.pillars { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: auto minmax(0, 1fr); gap: 22px; }
+.pillars .lead-card { grid-column: 1 / -1; }
+.lead-card > .core { padding: 30px 40px; }
+.lead-card p { font: 600 48px/1.25 var(--sans); color: var(--ink); text-wrap: pretty; }
+.pil > .core { gap: 14px; padding: 32px 32px; background: linear-gradient(180deg, color-mix(in oklab, var(--c) 11%, var(--core)), var(--core) 70%) !important; }
+.pil .ic.big { width: 104px; height: 104px; color: var(--c); margin-bottom: auto; }
+.pil .t { font: 800 54px/1 var(--serif); font-stretch: 110%; letter-spacing: -0.02em; color: var(--c); }
+.pil p { font: 500 42px/1.25 var(--sans); color: var(--ink); text-wrap: pretty; }
+
+/* ---------- concept bento: big definition left, two cards right ---------- */
+.bento { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 22px; }
+.bento > .card:first-child { grid-row: 1 / span 2; }
+.bento .card > .core { gap: 18px; padding: 36px 42px; overflow: hidden; }
+.bento .big-def { font: 600 54px/1.24 var(--sans); color: var(--ink); text-wrap: pretty; }
+.bento p { font: 500 48px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.bento .hero { position: absolute; right: -40px; bottom: -50px; width: 340px; height: 340px; color: var(--c); opacity: 0.10; animation: drift 9s var(--sway) infinite alternate; }
+@keyframes drift { from { transform: rotate(-6deg) translateY(0); } to { transform: rotate(6deg) translateY(-18px); } }
+.bento .tag { align-self: flex-start; margin-top: auto; }
+.light .bento > .card:first-child > .core { background: linear-gradient(160deg, color-mix(in oklab, var(--c) 9%, var(--core)), var(--core) 60%); }
+
+/* ---------- three training types (z-cascade) ---------- */
+.types { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; align-items: stretch; }
+.types .card { transform: rotate(var(--rot, 0deg)); }
+.types .card > .core { gap: 18px; padding: 36px 38px; }
+.types .t { font: 800 54px/1.02 var(--serif); font-stretch: 110%; letter-spacing: -0.02em; color: var(--c); }
+.types p { font: 500 44px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.types .chips { margin-top: auto; gap: 12px; }
+
+/* ---------- coaching vs mentoring: two ellipses slide together ---------- */
+.vn { position: relative; flex: 1; min-height: 0; }
+.vn .el { position: absolute; top: 0; bottom: 0; width: 62%; border-radius: 50%; transition: transform 1.4s var(--spring) 0.3s, opacity 0.8s var(--ease) 0.3s; }
+.vn .el.a { left: 0; background: radial-gradient(60% 60% at 40% 50%, color-mix(in oklab, var(--c3) 16%, transparent), color-mix(in oklab, var(--c3) 7%, transparent)); box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--c3) 45%, transparent); }
+.vn .el.b { right: 0; background: radial-gradient(60% 60% at 60% 50%, color-mix(in oklab, var(--c4) 18%, transparent), color-mix(in oklab, var(--c4) 7%, transparent)); box-shadow: inset 0 0 0 4px color-mix(in oklab, var(--c4) 50%, transparent); }
+.js .vn:not(.shown) .el.a { transform: translateX(-26%); opacity: 0; }
+.js .vn:not(.shown) .el.b { transform: translateX(26%); opacity: 0; }
+.vn .col { position: absolute; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 18px; }
+.vn .col.a { left: 6%; width: 28%; } .vn .col.mid { left: 40%; width: 20%; text-align: center; align-items: center; } .vn .col.b { right: 6%; width: 28%; text-align: right; align-items: flex-end; }
+.vn .t { font: 800 60px/1 var(--serif); font-stretch: 110%; letter-spacing: -0.02em; }
+.vn .col.a .t { color: var(--c3); } .vn .col.b .t { color: var(--c4); } .vn .col.mid .t { color: var(--ink); }
+.vn .col p { font: 600 42px/1.22 var(--sans); color: var(--ink); text-wrap: balance; }
+.vn .col.mid p { font-size: 40px; }
+
+/* ---------- promotion criteria + preparing checklist ---------- */
+.crit { display: flex; flex-wrap: wrap; gap: 14px; }
+.crit .chip { font-size: 42px; padding: 18px 30px; }
+.ckl { display: flex; flex-direction: column; gap: 14px; }
+.ckl .ck { display: flex; align-items: center; gap: 22px; padding: 16px 24px; border: 0; border-radius: 24px; background: var(--paper); text-align: left; font: 600 42px/1.2 var(--sans); color: var(--ink); cursor: pointer;
+  box-shadow: inset 0 0 0 1.5px var(--rule); transition: background 0.5s var(--ease), transform 0.5s var(--ease); }
+.ckl .ck:hover { transform: translateX(6px); }
+.ckl .ck .box { flex: none; width: 58px; height: 58px; border-radius: 18px; display: grid; place-items: center; color: #FFF; box-shadow: inset 0 0 0 3px var(--c); transition: background 0.5s var(--ease); }
+.ckl .ck .box .ic { width: 36px; height: 36px; opacity: 0; transform: scale(0.4); transition: opacity 0.4s var(--ease), transform 0.6s var(--spring); }
+.ckl .ck.on { background: color-mix(in oklab, var(--c) 10%, var(--core)); }
+.ckl .ck.on .box { background: var(--c); } .ckl .ck.on .box .ic { opacity: 1; transform: none; }
+
+/* ---------- career growth climb: four ascending cards ---------- */
+.climb { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; align-items: end; }
+.climb .card { height: var(--h); }
+.climb .card > .core { gap: 14px; padding: 28px 30px; background: linear-gradient(180deg, color-mix(in oklab, var(--c) 13%, var(--core)), var(--core) 62%) !important; }
+.climb .ic.big { width: 76px; height: 76px; color: var(--c); }
+.climb .t { font: 800 48px/1 var(--serif); font-stretch: 110%; letter-spacing: -0.02em; color: var(--c); }
+.climb p { font: 500 42px/1.26 var(--sans); color: var(--ink); text-wrap: pretty; }
+
+/* ---------- takeaways ---------- */
+.take .card > .core { gap: 22px; padding: 40px 42px; }
+.take .n { font: 800 116px/0.9 var(--serif); font-stretch: 116%; color: var(--c); }
+.take p { font: 600 54px/1.24 var(--sans); color: var(--ink); text-wrap: pretty; }
+
+/* ---------- scenario picks ---------- */
+.scen { display: flex; flex-direction: column; gap: 18px; flex: 1; min-height: 0; }
+.scen .ck { flex: 1; display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 24px 34px; border: 0; border-radius: 32px; background: var(--core); text-align: left; cursor: pointer;
+  box-shadow: 0 0 0 1px var(--rule), 0 40px 80px -56px rgba(46, 61, 140, 0.4); transform: rotate(var(--rot, 0deg)); transition: transform 0.6s var(--ease), box-shadow 0.6s var(--ease), background 0.6s var(--ease); }
+.scen .ck:hover { transform: rotate(0deg) translateY(-3px); }
+.scen .ck .tag { align-self: flex-start; }
+.scen .ck p { font: 600 44px/1.24 var(--sans); color: var(--ink); text-wrap: pretty; }
+.scen .ck.on { background: color-mix(in oklab, var(--c) 10%, var(--core)); box-shadow: 0 0 0 5px var(--c), 0 40px 80px -50px rgba(46, 61, 140, 0.5); transform: rotate(0deg) scale(1.01); }
+
+/* ---------- interview simulation ---------- */
+.roles { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+.roles .card > .core { gap: 18px; padding: 34px 40px; }
+.roles .top { display: flex; align-items: center; gap: 22px; }
+.roles .t { font: 800 54px/1 var(--serif); font-stretch: 110%; letter-spacing: -0.02em; color: var(--c); }
+.roles p { font: 500 52px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.roles .card:first-child .badge { animation: talk 2.2s var(--sway) infinite alternate; }
+.roles .card:last-child .badge { animation: talk 2.2s var(--sway) 1.1s infinite alternate; }
+@keyframes talk { from { transform: translateY(0) rotate(-3deg); } to { transform: translateY(-8px) rotate(3deg); } }
+.strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+.strip .card > .core { flex-direction: row; align-items: center; gap: 18px; padding: 22px 26px; }
+.strip .sn { flex: none; width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; font: 800 36px/1 var(--serif); color: #FFF; background: var(--c); }
+.strip p { font: 600 40px/1.15 var(--sans); color: var(--ink); }
+.strip .card:not(:last-child)::after { content: ""; position: absolute; right: -16px; top: 50%; width: 14px; height: 14px; border-top: 3px solid var(--ink-3); border-right: 3px solid var(--ink-3); transform: translateY(-50%) rotate(45deg); z-index: 2; }
+
+/* ---------- career map: a path that draws itself ---------- */
+.map { position: relative; height: 100%; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.map .route { fill: none; stroke: var(--ink); stroke-width: 8; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: 0.85; }
+.map .route-shadow { fill: none; stroke: color-mix(in oklab, var(--c5) 18%, transparent); stroke-width: 40; stroke-linecap: round; }
+.js .map:not(.shown) .route { stroke-dashoffset: 1; }
+.map.shown .route { transition: stroke-dashoffset 2.6s var(--ease) 0.4s; }
+.map .node { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); display: flex; align-items: center; gap: 14px; padding: 12px 24px 12px 12px; border-radius: 999px; background: var(--core); white-space: nowrap;
+  box-shadow: 0 0 0 3px var(--c), 0 24px 40px -20px rgba(21, 23, 46, 0.5); font: 700 40px/1 var(--sans); color: var(--ink); transition: opacity 0.5s var(--ease), transform 0.7s var(--spring); transition-delay: calc(var(--d) * 420ms + 600ms); }
+.map .node .dot { width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #FFF; }
+.map .node .dot .ic { width: 34px; height: 34px; }
+.js .map:not(.shown) .node { opacity: 0; transform: translate(-50%, -50%) scale(0.5); }
+
+/* ---------- plan worksheet + staircase ---------- */
+.plan { display: flex; flex-direction: column; gap: 14px; flex: 1; min-height: 0; }
+.plan .card { flex: 1; }
+.plan .card > .core { flex-direction: row; align-items: center; gap: 26px; padding: 16px 30px; }
+.plan .pn { flex: none; width: 74px; height: 74px; border-radius: 22px; display: grid; place-items: center; font: 800 42px/1 var(--serif); font-stretch: 112%; color: #FFF; background: var(--c); }
+.plan p { font: 600 44px/1.2 var(--sans); color: var(--ink); text-wrap: pretty; }
+.mini-stairs { position: relative; flex: 1; min-height: 0; }
+.plan-side { display: flex; flex-direction: column; gap: 24px; min-height: 0; }
+.plan-side .card p { font: 600 44px/1.25 var(--sans); color: var(--ink); }
+.mini-stairs .ms { position: absolute; bottom: 0; width: 18%; border-radius: 18px 18px 8px 8px; display: flex; justify-content: center; padding-top: 16px; font: 800 48px/1 var(--serif); color: #FFF; background: linear-gradient(180deg, var(--cl), var(--c)); transform-origin: 50% 100%; }
+.js .mini-stairs:not(.shown) .ms { transform: scaleY(0); }
+.mini-stairs.shown .ms { animation: grow 0.8s var(--spring) both; animation-delay: calc(var(--k) * 130ms + 300ms); }
+.mini-stairs .goal { position: absolute; right: 0; top: 0; display: flex; align-items: center; gap: 12px; font: 800 44px/1 var(--serif); font-stretch: 110%; color: var(--c1); }
+.mini-stairs .goal .ic { width: 70px; height: 70px; animation: wave 2.4s var(--sway) infinite alternate; transform-origin: 18% 92%; }
+
+/* ---------- journal + rubric ---------- */
+.jq p { font: 600 44px/1.26 var(--sans); color: var(--ink); text-wrap: pretty; }
+.jq .card > .core { gap: 22px; }
+.jrow { display: flex; gap: 20px; align-items: flex-start; }
+.jrow .ic { flex: none; width: 56px; height: 56px; color: var(--c); margin-top: 4px; }
+.rubric { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.lv-row { display: grid; grid-template-columns: 1fr 1fr 1fr 1.45fr; gap: 14px; }
+.lv-btn { flex: 1; display: flex; align-items: center; justify-content: center; gap: 14px; padding: 18px 20px; border: 0; border-radius: 999px; background: var(--core); color: var(--ink); font: 700 40px/1 var(--sans); cursor: pointer;
+  box-shadow: inset 0 0 0 2px var(--rule); transition: background 0.5s var(--ease), color 0.5s var(--ease), transform 0.5s var(--ease); }
+.lv-btn b { font: 800 44px/1 var(--serif); }
+.lv-btn:active { transform: scale(0.98); }
+.lv-btn[aria-pressed="true"] { background: var(--c); color: #FFF; box-shadow: none; }
+.rub-rows { flex: 1; min-height: 0; display: grid; grid-auto-rows: minmax(0, 1fr); gap: 14px; }
+.rub-rows .card > .core { flex-direction: row; align-items: center; gap: 30px; padding: 16px 36px; }
+.rub-rows .cr { flex: none; width: 380px; font: 800 46px/1.05 var(--serif); font-stretch: 108%; letter-spacing: -0.02em; color: var(--c5); }
+.rub-rows .ds { position: relative; flex: 1; min-width: 0; display: grid; }
+.rub-rows .d { grid-area: 1 / 1; font: 500 44px/1.24 var(--sans); color: var(--ink); text-wrap: pretty; opacity: 0; transform: translateY(14px); transition: opacity 0.45s var(--ease), transform 0.6s var(--ease); pointer-events: none; }
+.rubric[data-lv="4"] .d[data-lv="4"], .rubric[data-lv="3"] .d[data-lv="3"], .rubric[data-lv="2"] .d[data-lv="2"], .rubric[data-lv="1"] .d[data-lv="1"] { opacity: 1; transform: none; }
+
+/* ---------- closing ---------- */
+.dark .end .mega em { color: var(--c4l); }
+
+/* ---------- overview: six flow cards in a 3 x 2 grid ---------- */
+.flow.f6 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.flow.f6 .card > .core { flex-direction: row; align-items: center; gap: 22px; padding: 24px 30px; }
+.flow.f6 .t { font-size: 42px; }
+
+/* ---------- subtopic 2 opener ---------- */
+.resp-title { flex: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr); align-items: center; gap: 40px; }
+.resp-title .stack { gap: 34px; }
+.resp-title .h1 { font-size: 104px; font-stretch: 100%; line-height: 0.98; }
+.resp-art { display: flex; flex-direction: column; gap: 22px; }
+.resp-art .rt { display: flex; align-items: center; gap: 22px; padding: 22px 30px; border-radius: 28px; color: var(--on); font: 700 44px/1.1 var(--sans); rotate: var(--rot, 0deg);
+  background: color-mix(in oklab, var(--cl) 14%, rgba(255, 255, 255, 0.04)); box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--cl) 42%, transparent), 0 30px 60px -30px rgba(0, 0, 0, 0.6); }
+.resp-art .rt .ic { flex: none; width: 64px; height: 64px; color: var(--cl); }
+.resp-art .rt:nth-child(odd) { --rot: -2deg; margin-right: 40px; } .resp-art .rt:nth-child(even) { --rot: 2deg; margin-left: 40px; }
+.resp-art .rt.shown { animation: bob 5s var(--sway) infinite alternate; animation-delay: calc(var(--i2) * 0.6s + 1.2s); }
+@keyframes bob { from { translate: 0 0; } to { translate: 0 -12px; } }
+
+/* ---------- guess the picture ---------- */
+.photos { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
+.ph { position: relative; margin: 0; padding: 8px; border-radius: 34px; overflow: hidden; background: rgba(255, 255, 255, 0.6); box-shadow: 0 0 0 1px rgba(21, 23, 46, 0.06), 0 50px 100px -56px rgba(46, 61, 140, 0.4); }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 26px; transform: scale(1.1); transition: transform 7s var(--ease); }
+.ph.shown img { transform: scale(1); }
+.ph .pn2 { position: absolute; left: 26px; top: 26px; width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; font: 800 48px/1 var(--serif); color: #FFF; background: var(--c1); box-shadow: 0 10px 24px -8px rgba(0, 0, 0, 0.5); }
+
+/* ---------- story, case studies, data ---------- */
+.story { font: 500 44px/1.34 var(--sans); color: var(--ink); text-wrap: pretty; }
+.inst { font: 600 46px/1.26 var(--sans); color: var(--ink); text-wrap: pretty; }
+.sfp { display: flex; flex-direction: column; gap: 18px; margin-top: auto; }
+.sfp .chip { justify-content: flex-start; padding: 22px 34px; font-size: 52px; }
+.sfp .chip .ic { width: 60px; height: 60px; }
+.gq.sm p { font-size: 50px; }
+.gq.q4 .card > .core { flex-direction: row; align-items: center; gap: 30px; padding: 30px 38px; }
+.gq.q4 .n { font-size: 104px; }
+.gq.q4 p { font-size: 46px; }
+.dts { flex: 1; display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) minmax(0, 1fr); gap: 0 28px; align-items: center; align-content: space-evenly; }
+.dts .h { font: 700 40px/1 var(--sans); color: var(--ink-3); }
+.dts .lab { font: 650 42px/1.2 var(--sans); color: var(--ink); }
+.dts .v { display: flex; flex-direction: column; gap: 12px; }
+.dts .v b { font: 800 76px/1 var(--serif); font-stretch: 110%; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+.dts .v.after b { color: var(--c2); }
+.dts .v i { display: block; height: 18px; width: var(--w); border-radius: 9px; background: color-mix(in oklab, var(--ink-3) 35%, transparent); transform-origin: 0 50%; transition: transform 1.3s var(--ease) 0.5s; }
+.dts .v.after i { background: var(--c2); transition-delay: 0.9s; }
+.js [data-build]:not(.shown) .dts .v i { transform: scaleX(0); }
+
+/* ---------- employer responsibilities ---------- */
+.exp .card > .core { gap: 16px; padding: 30px 38px; }
+.exp .top { display: flex; align-items: center; gap: 22px; }
+.exp .xn { flex: none; font: 800 64px/1 var(--serif); font-stretch: 116%; color: var(--c); }
+.exp .t { font: 800 48px/1.04 var(--serif); font-stretch: 104%; letter-spacing: -0.02em; color: var(--ink); }
+.exp p { font: 500 46px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.exp .chips { gap: 10px; }
+.exp .chips .chip { padding: 12px 22px; font-size: 40px; }
+.why4 .card > .core { align-items: center; justify-content: center; text-align: center; gap: 28px; }
+.why4 .ic.big { width: 150px; height: 150px; color: var(--c); }
+.why4 .t { font: 800 54px/1.08 var(--serif); font-stretch: 104%; letter-spacing: -0.02em; color: var(--ink); text-wrap: balance; }
+.big-def { font: 600 54px/1.24 var(--sans); color: var(--ink); text-wrap: pretty; }
+.io { display: flex; flex-direction: column; gap: 18px; margin-top: auto; }
+.io p { font: 500 44px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; padding-left: 22px; border-left: 5px solid color-mix(in oklab, var(--c) 45%, transparent); }
+.formula { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: auto 0; }
+.formula .res { font: 800 64px/1 var(--serif); font-stretch: 108%; letter-spacing: -0.02em; color: var(--c2); }
+.formula .op { font: 800 64px/1 var(--serif); color: var(--ink-3); }
+.formula .tok { padding: 18px 32px; border-radius: 22px; font: 800 50px/1 var(--serif); font-stretch: 104%; color: #FFF; background: var(--c); }
+.formula .bar2 { width: 70%; height: 8px; border-radius: 4px; background: var(--ink); }
+.formula + .alt, .alt { font: 500 42px/1.28 var(--sans); color: var(--ink-2); text-wrap: pretty; text-align: center; }
+.kpi { display: flex; flex-direction: column; gap: 20px; flex: 1; justify-content: space-evenly; }
+.kp { display: flex; align-items: center; gap: 24px; font: 700 48px/1.15 var(--sans); color: var(--ink); }
+.kp .ic { flex: none; width: 84px; height: 84px; color: var(--c); }
+.abc { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 18px; }
+.abc li { display: flex; align-items: flex-start; gap: 20px; font: 500 44px/1.26 var(--sans); color: var(--ink); text-wrap: pretty; }
+.abc li b.l { flex: none; width: 60px; height: 60px; margin-top: -2px; border-radius: 18px; display: grid; place-items: center; font: 800 36px/1 var(--serif); color: #FFF; background: var(--c); }
+.chips.crit { gap: 12px; }
+.chips.crit .chip { font-size: 40px; padding: 14px 24px; }
+.jobs { display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; flex: 1; }
+.jobs p { font: 500 40px/1.24 var(--sans); color: var(--ink); text-wrap: pretty; }
+.jobs p b { color: var(--c); }
+.resp6 .card > .core { gap: 14px; padding: 28px 32px; }
+.resp6 .top { display: flex; align-items: center; gap: 18px; }
+.resp6 .lt2 { flex: none; width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font: 800 42px/1 var(--serif); color: #FFF; background: var(--c); }
+.resp6 .t { font: 800 42px/1.06 var(--serif); font-stretch: 102%; letter-spacing: -0.02em; color: var(--c); }
+.resp6 p { font: 500 40px/1.26 var(--sans); color: var(--ink); text-wrap: pretty; }
+
+/* ---------- quiz extras ---------- */
+.qz.tf .opts { grid-auto-rows: 240px; align-content: start; }
+.qz.tf .opt { justify-content: center; font-size: 64px; font-weight: 800; }
+.ans { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+
+.bp { font: 500 44px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.split.jq .story { font-size: 50px; } .split.jq .jrow p { font-size: 48px; }
+.split.jq.sample .story { font-size: 44px; }
+.abc.big { gap: 30px; } .abc.big li { font-size: 52px; }
+.split > .card .big-def { font-size: 58px; }
+
+/* ---------- trimmed deck: merged slides ---------- */
+.jum .lt { width: 98px; height: 104px; font-size: 68px; border-radius: 20px; }
+.jum .card > .core { padding: 10px 34px; }
+.scr .pic { width: 88px; height: 88px; }
+.cm .card > .core { gap: 22px; padding: 38px 44px; }
+.cm .top { display: flex; align-items: center; gap: 22px; }
+.cm .badge { width: 110px; height: 110px; } .cm .badge .ic { width: 64px; height: 64px; }
+.cm .t { font: 800 64px/1 var(--serif); font-stretch: 110%; letter-spacing: -0.02em; color: var(--c); }
+.cm p { font: 500 50px/1.28 var(--sans); color: var(--ink); text-wrap: pretty; }
+.cm .why2 { margin-top: auto; padding-left: 24px; border-left: 6px solid color-mix(in oklab, var(--c) 45%, transparent); font-size: 46px; }
+.mp .card > .core { gap: 22px; }
+.mp .top { display: flex; align-items: center; gap: 22px; }
+.mp .t { font: 800 52px/1.02 var(--serif); font-stretch: 106%; letter-spacing: -0.02em; color: var(--c); }
+.mp .ol { gap: 20px; } .mp .ol li { font-size: 44px; } .mp .ol li::before { background: var(--c); }
+.photos { flex: 1; min-height: 0; }
+.gq3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; }
+.gqp { display: flex; align-items: flex-start; gap: 16px; margin: 0; padding: 18px 24px; border-radius: 24px; background: var(--core); box-shadow: 0 0 0 1px var(--rule), 0 30px 60px -44px rgba(46, 61, 140, 0.4); font: 600 40px/1.24 var(--sans); color: var(--ink); }
+.gqp .qnum { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; font: 800 30px/1 var(--serif); color: #FFF; background: var(--c1); }
+.split.jq.story2 .story { font-size: 40px; line-height: 1.32; }
+.split.jq.story2 .jrow p { font-size: 44px; }
+.tabbox { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: 20px; }
+.lv-row.tabs3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.panes { flex: 1; min-height: 0; display: grid; }
+.pane { grid-area: 1 / 1; opacity: 0; transform: translateY(18px); pointer-events: none; transition: opacity 0.5s var(--ease), transform 0.7s var(--ease); }
+.tabbox[data-lv="1"] .pane[data-lv="1"], .tabbox[data-lv="2"] .pane[data-lv="2"], .tabbox[data-lv="3"] .pane[data-lv="3"] { opacity: 1; transform: none; pointer-events: auto; }
+.pane .story { font-size: 48px; }
+.whyrow { display: flex; flex-direction: column; gap: 14px; }
+.why-chips { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.why-chips .chip { justify-content: center; text-align: center; padding: 16px 18px; border-radius: 24px; font-size: 40px; }
+.why-chips .chip .ic { width: 46px; height: 46px; }
+.exp .t { font-size: 46px; }
+.prod3 .card > .core, .disc3 .card > .core { gap: 18px; padding: 30px 32px; }
+.prod3 .bp, .disc3 .bp { font-size: 42px; }
+.formula.sm { gap: 12px; }
+.formula.sm .res { font-size: 50px; } .formula.sm .op { font-size: 50px; } .formula.sm .tok { font-size: 42px; padding: 14px 24px; }
+.prod3 .kp { font-size: 44px; } .prod3 .kp .ic { width: 72px; height: 72px; }
+.prod3 .ckl .ck { font-size: 40px; padding: 14px 20px; }
+.disc3 .abc { gap: 14px; } .disc3 .abc li { font-size: 40px; } .disc3 .abc li b.l { width: 54px; height: 54px; font-size: 32px; }
+.split.jq.story2 .story { font-size: 42px; line-height: 1.3; }
+.mp .ol { gap: 14px; } .mp .ol li { font-size: 42px; }
+.mp .card > .core { padding: 30px 36px; gap: 18px; }
+.split.jq.story2 .jrow p { font-size: 42px; }
+
+#notesBtn, #notesPanel { display: none !important; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-FlagBanner" viewBox="0 0 256 256"><path d="M237.07,52.8A6,6,0,0,0,232,50H40a6,6,0,0,0-4.24,10.24L79.51,104,35.76,147.76A6,6,0,0,0,40,158H176.78l-30.2,63.42a6,6,0,0,0,10.84,5.16l80-168A6,6,0,0,0,237.07,52.8ZM182.5,146h-128l37.75-37.76a6,6,0,0,0,0-8.48L54.49,62h168Z"></path></symbol><symbol id="i-PersonSimpleRun" viewBox="0 0 256 256"><path d="M152,86a30,30,0,1,0-30-30A30,30,0,0,0,152,86Zm0-48a18,18,0,1,1-18,18A18,18,0,0,1,152,38Zm66.49,100.86c-.59.27-7.17,3.13-18.88,3.13-13.86,0-34.9-4-61.73-21a165.89,165.89,0,0,1-17.43,36.51c9.43,2.78,22,7.72,33.19,16.26C172.46,188.05,182,207.65,182,232a6,6,0,0,1-12,0c0-44-37.23-59.18-56.91-64.11q-1.2,1.55-2.46,3.09c-19.25,23.31-43.34,35.45-70.11,35.45A90.72,90.72,0,0,1,31.4,206,6,6,0,0,1,32.6,194c26.63,2.66,49.77-7.66,68.77-30.69,13.16-15.94,21.94-35.51,26.08-49.15-40.51-24.52-66.59-4.78-67.72-3.89a6,6,0,0,1-7.48-9.38c.37-.3,9.39-7.43,24.76-10,13.86-2.31,35.92-1.3,62.36,16.67,47.14,32,73.88,20.47,74.14,20.35a6,6,0,1,1,5,10.92Z"></path></symbol><symbol id="i-PuzzlePiece" viewBox="0 0 256 256"><path d="M219.21,160.24a6,6,0,0,0-5.78-.35,22,22,0,1,1-11.05-41.83,22.15,22.15,0,0,1,11.05,2.06A6,6,0,0,0,222,114.7V72a14,14,0,0,0-14-14H169.48a35,35,0,0,0,.52-6,34.1,34.1,0,0,0-10.73-24.78,33.64,33.64,0,0,0-25.45-9.15A34,34,0,0,0,102.54,58H64A14,14,0,0,0,50,72v34.53a34,34,0,0,0-30.79,10.2,34,34,0,0,0,22.31,57.18,34.34,34.34,0,0,0,8.48-.44V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V165.31A6,6,0,0,0,219.21,160.24ZM210,208a2,2,0,0,1-2,2H64a2,2,0,0,1-2-2V165.31a6,6,0,0,0-6-6,5.92,5.92,0,0,0-2.57.58,22,22,0,0,1-31.38-18.46,22,22,0,0,1,31.38-21.31A6,6,0,0,0,62,114.7V72a2,2,0,0,1,2-2h46.69a6,6,0,0,0,5.42-8.57,22.25,22.25,0,0,1-2-11,22,22,0,1,1,41.83,11A6,6,0,0,0,161.3,70H208a2,2,0,0,1,2,2v34.54a34,34,0,0,0-39.93,31.28,33.71,33.71,0,0,0,9.14,25.45A34.15,34.15,0,0,0,210,173.48Z"></path></symbol><symbol id="i-Stairs" viewBox="0 0 256 256"><path d="M200,26H56A14,14,0,0,0,42,40V216a14,14,0,0,0,14,14H200a14,14,0,0,0,14-14V40A14,14,0,0,0,200,26ZM152,142h50v28H110V142Zm6-12V102h44v28ZM56,38H200a2,2,0,0,1,2,2V90H152a6,6,0,0,0-6,6v34H104a6,6,0,0,0-6,6v34H54V40A2,2,0,0,1,56,38ZM200,218H56a2,2,0,0,1-2-2V182H202v34A2,2,0,0,1,200,218Z"></path></symbol><symbol id="i-UsersThree" viewBox="0 0 256 256"><path d="M243.6,148.8a6,6,0,0,1-8.4-1.2A53.58,53.58,0,0,0,192,126a6,6,0,0,1,0-12,26,26,0,1,0-25.18-32.5,6,6,0,0,1-11.62-3,38,38,0,1,1,59.91,39.63A65.69,65.69,0,0,1,244.8,140.4,6,6,0,0,1,243.6,148.8ZM189.19,213a6,6,0,0,1-2.19,8.2,5.9,5.9,0,0,1-3,.81,6,6,0,0,1-5.2-3,59,59,0,0,0-101.62,0,6,6,0,1,1-10.38-6A70.1,70.1,0,0,1,103,182.55a46,46,0,1,1,50.1,0A70.1,70.1,0,0,1,189.19,213ZM128,178a34,34,0,1,0-34-34A34,34,0,0,0,128,178ZM70,120a6,6,0,0,0-6-6A26,26,0,1,1,89.18,81.49a6,6,0,1,0,11.62-3,38,38,0,1,0-59.91,39.63A65.69,65.69,0,0,0,11.2,140.4a6,6,0,1,0,9.6,7.2A53.58,53.58,0,0,1,64,126,6,6,0,0,0,70,120Z"></path></symbol><symbol id="i-Briefcase" viewBox="0 0 256 256"><path d="M106,112a6,6,0,0,1,6-6h32a6,6,0,0,1,0,12H112A6,6,0,0,1,106,112ZM230,72V200a14,14,0,0,1-14,14H40a14,14,0,0,1-14-14V72A14,14,0,0,1,40,58H82V48a22,22,0,0,1,22-22h48a22,22,0,0,1,22,22V58h42A14,14,0,0,1,230,72ZM94,58h68V48a10,10,0,0,0-10-10H104A10,10,0,0,0,94,48ZM38,72v42.79A186,186,0,0,0,128,138a185.91,185.91,0,0,0,90-23.22V72a2,2,0,0,0-2-2H40A2,2,0,0,0,38,72ZM218,200V128.37A198.12,198.12,0,0,1,128,150a198.05,198.05,0,0,1-90-21.62V200a2,2,0,0,0,2,2H216A2,2,0,0,0,218,200Z"></path></symbol><symbol id="i-Exam" viewBox="0 0 256 256"><path d="M216,42H40A14,14,0,0,0,26,56V216a6,6,0,0,0,8.68,5.37L64,206.71l29.32,14.66a6,6,0,0,0,5.36,0L128,206.71l29.32,14.66a6,6,0,0,0,5.36,0L192,206.71l29.32,14.66A6,6,0,0,0,224,222a5.93,5.93,0,0,0,3.15-.9A6,6,0,0,0,230,216V56A14,14,0,0,0,216,42Zm2,164.29-23.32-11.66a6,6,0,0,0-5.36,0L160,209.29l-29.32-14.66a6,6,0,0,0-5.36,0L96,209.29,66.68,194.63a6,6,0,0,0-5.36,0L38,206.29V56a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2Zm-116.63-113a6,6,0,0,0-10.74,0l-32,64a6,6,0,1,0,10.74,5.36L75.71,150h40.58l6.34,12.68a6,6,0,1,0,10.74-5.36ZM81.71,138,96,109.42,110.29,138ZM198,128a6,6,0,0,1-6,6H174v18a6,6,0,0,1-12,0V134H144a6,6,0,0,1,0-12h18V104a6,6,0,0,1,12,0v18h18A6,6,0,0,1,198,128Z"></path></symbol><symbol id="i-ChalkboardTeacher" viewBox="0 0 256 256"><path d="M216,42H40A14,14,0,0,0,26,56V200a14,14,0,0,0,14,14H53.39a6,6,0,0,0,5.42-3.43,50,50,0,0,1,90.38,0,6,6,0,0,0,5.42,3.43H216a14,14,0,0,0,14-14V56A14,14,0,0,0,216,42ZM78,144a26,26,0,1,1,26,26A26,26,0,0,1,78,144Zm140,56a2,2,0,0,1-2,2H158.27a62.34,62.34,0,0,0-31.48-27.61,38,38,0,1,0-45.58,0A62.34,62.34,0,0,0,49.73,202H40a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2ZM198,80v96a6,6,0,0,1-6,6H176a6,6,0,0,1,0-12h10V86H70V96a6,6,0,0,1-12,0V80a6,6,0,0,1,6-6H192A6,6,0,0,1,198,80Z"></path></symbol><symbol id="i-Target" viewBox="0 0 256 256"><path d="M220.06,84a102.06,102.06,0,1,1-24.31-32.27l24-24a6,6,0,0,1,8.48,8.49l-96,96a6,6,0,1,1-8.48-8.49l29.39-29.4a42,42,0,1,0,16.78,31.24,6,6,0,1,1,12-.68A54,54,0,1,1,161.7,85.83l25.54-25.55a89.91,89.91,0,1,0,22,28.93A6,6,0,1,1,220.06,84Z"></path></symbol><symbol id="i-TrendUp" viewBox="0 0 256 256"><path d="M238,56v64a6,6,0,0,1-12,0V70.48l-85.76,85.76a6,6,0,0,1-8.48,0L96,120.49,28.24,188.24a6,6,0,0,1-8.48-8.48l72-72a6,6,0,0,1,8.48,0L136,143.51,217.52,62H168a6,6,0,0,1,0-12h64A6,6,0,0,1,238,56Z"></path></symbol><symbol id="i-Handshake" viewBox="0 0 256 256"><path d="M252.51,108.8,227,57.75a14,14,0,0,0-18.78-6.27L182.66,64.26,129.53,50.2a6.1,6.1,0,0,0-3.06,0L73.34,64.26,47.79,51.48A14,14,0,0,0,29,57.75L3.49,108.8a14,14,0,0,0,6.26,18.78L36.9,141.16l55.61,39.72a6,6,0,0,0,2,.94l64,16A6.08,6.08,0,0,0,160,198a6,6,0,0,0,4.24-1.76l55.31-55.31,26.7-13.35a14,14,0,0,0,6.26-18.78Zm-53,35.16-35.8-28.68a6,6,0,0,0-8,.45c-18.65,18.79-39.5,16.42-52.79,7.92a2,2,0,0,1-.94-1.5,1.9,1.9,0,0,1,.51-1.55L146.43,78h33.86l28.41,56.82ZM14.11,115.69a2,2,0,0,1,.11-1.52L39.74,63.11a2,2,0,0,1,1.8-1.1,2,2,0,0,1,.89.21l22.21,11.1L37.32,128l-22.21-11.1A2,2,0,0,1,14.11,115.69Zm144.05,69.67-59.6-14.9L47.66,134.1,76.84,75.75,128,62.21l14.8,3.92a5.92,5.92,0,0,0-3,1.57L94.1,112.05a14,14,0,0,0,2.39,21.72c20.22,12.92,44.75,10.49,63.8-5.89L191,152.5Zm83.73-69.67a2,2,0,0,1-1,1.16L218.68,128,191.36,73.32l22.21-11.1a2,2,0,0,1,1.53-.11,2,2,0,0,1,1.16,1l25.52,51.06A2,2,0,0,1,241.89,115.69Zm-112,101.76a6,6,0,0,1-7.27,4.37L80.89,211.39a5.88,5.88,0,0,1-2-.94L52.52,191.64a6,6,0,1,1,7-9.77L84.91,200l40.61,10.15A6,6,0,0,1,129.88,217.45Z"></path></symbol><symbol id="i-Sparkle" viewBox="0 0 256 256"><path d="M196.89,130.94,144.4,111.6,125.06,59.11a13.92,13.92,0,0,0-26.12,0L79.6,111.6,27.11,130.94a13.92,13.92,0,0,0,0,26.12L79.6,176.4l19.34,52.49a13.92,13.92,0,0,0,26.12,0L144.4,176.4l52.49-19.34a13.92,13.92,0,0,0,0-26.12Zm-4.15,14.86-55.08,20.3a6,6,0,0,0-3.56,3.56l-20.3,55.08a1.92,1.92,0,0,1-3.6,0L89.9,169.66a6,6,0,0,0-3.56-3.56L31.26,145.8a1.92,1.92,0,0,1,0-3.6l55.08-20.3a6,6,0,0,0,3.56-3.56l20.3-55.08a1.92,1.92,0,0,1,3.6,0l20.3,55.08a6,6,0,0,0,3.56,3.56l55.08,20.3a1.92,1.92,0,0,1,0,3.6ZM146,40a6,6,0,0,1,6-6h18V16a6,6,0,0,1,12,0V34h18a6,6,0,0,1,0,12H182V64a6,6,0,0,1-12,0V46H152A6,6,0,0,1,146,40ZM246,88a6,6,0,0,1-6,6H230v10a6,6,0,0,1-12,0V94H208a6,6,0,0,1,0-12h10V72a6,6,0,0,1,12,0V82h10A6,6,0,0,1,246,88Z"></path></symbol><symbol id="i-Chalkboard" viewBox="0 0 256 256"><path d="M240,194H230V56a14,14,0,0,0-14-14H40A14,14,0,0,0,26,56V194H16a6,6,0,0,0,0,12H240a6,6,0,0,0,0-12ZM38,56a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2V194H198V168a6,6,0,0,0-6-6H120a6,6,0,0,0-6,6v26H70V86H186v50a6,6,0,0,0,12,0V80a6,6,0,0,0-6-6H64a6,6,0,0,0-6,6V194H38ZM186,194H126V174h60Z"></path></symbol><symbol id="i-Wrench" viewBox="0 0 256 256"><path d="M224.91,69.75a6,6,0,0,0-9.63-2.16l-41.07,37.9L154.7,101.3l-4.19-19.51,37.9-41.07a6,6,0,0,0-2.16-9.63,70,70,0,0,0-89.77,94.39l-61.39,53c-.11.09-.21.19-.32.3A30,30,0,0,0,77.2,221.23c.11-.11.21-.21.3-.32l53-61.39a70,70,0,0,0,94.39-89.77ZM160,154a58,58,0,0,1-28-7.22,6,6,0,0,0-7.45,1.33L68.57,212.88a18,18,0,0,1-25.45-25.45l64.76-55.94A6,6,0,0,0,109.2,124a58,58,0,0,1,64-84.53L139.58,75.93a6,6,0,0,0-1.45,5.33l5.65,26.35a6,6,0,0,0,4.61,4.61l26.35,5.65a6,6,0,0,0,5.33-1.45L216.49,82.8A58.06,58.06,0,0,1,160,154Z"></path></symbol><symbol id="i-Laptop" viewBox="0 0 256 256"><path d="M232,170H222V72a22,22,0,0,0-22-22H56A22,22,0,0,0,34,72v98H24a6,6,0,0,0-6,6v16a22,22,0,0,0,22,22H216a22,22,0,0,0,22-22V176A6,6,0,0,0,232,170ZM46,72A10,10,0,0,1,56,62H200a10,10,0,0,1,10,10v98H46ZM226,192a10,10,0,0,1-10,10H40a10,10,0,0,1-10-10V182H226ZM150,88a6,6,0,0,1-6,6H112a6,6,0,0,1,0-12h32A6,6,0,0,1,150,88Z"></path></symbol><symbol id="i-Check" viewBox="0 0 256 256"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></symbol><symbol id="i-Crown" viewBox="0 0 256 256"><path d="M246,80a26,26,0,1,0-46.6,15.84l-29.83,36.72-26-59.76a26,26,0,1,0-31.16,0l-26,59.76L56.6,95.84a26,26,0,1,0-22.36,10.09L49,194.3A14,14,0,0,0,62.78,206H193.22A14,14,0,0,0,207,194.3l14.73-88.37A26,26,0,0,0,246,80ZM128,38a14,14,0,1,1-14,14A14,14,0,0,1,128,38ZM22,80A14,14,0,1,1,36,94,14,14,0,0,1,22,80ZM195.2,192.33a2,2,0,0,1-2,1.67H62.78a2,2,0,0,1-2-1.67L46.08,104l1.22-.55,36,44.36A6,6,0,0,0,88,150a5.52,5.52,0,0,0,.81-.06,6,6,0,0,0,4.69-3.55l29.92-68.8a25.79,25.79,0,0,0,9.16,0l29.92,68.8a6,6,0,0,0,4.69,3.55,5.52,5.52,0,0,0,.81.06,6,6,0,0,0,4.66-2.22l36-44.36,1.22.55ZM220,94a14,14,0,1,1,14-14A14,14,0,0,1,220,94Z"></path></symbol><symbol id="i-UserCircle" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26ZM71.44,198a66,66,0,0,1,113.12,0,89.8,89.8,0,0,1-113.12,0ZM94,120a34,34,0,1,1,34,34A34,34,0,0,1,94,120Zm99.51,69.64a77.53,77.53,0,0,0-40-31.38,46,46,0,1,0-51,0,77.53,77.53,0,0,0-40,31.38,90,90,0,1,1,131,0Z"></path></symbol><symbol id="i-MicrophoneStage" viewBox="0 0 256 256"><path d="M168,18A69.94,69.94,0,0,0,98.74,98l-70,95.46a13.92,13.92,0,0,0,1.39,18.17l14.3,14.3a13.93,13.93,0,0,0,18.17,1.39l95.46-70A70,70,0,1,0,168,18Zm58,70a57.65,57.65,0,0,1-13,36.52L131.49,43A57.95,57.95,0,0,1,226,88ZM55.5,217.59a2,2,0,0,1-2.6-.2L38.61,203.1a2,2,0,0,1-.2-2.6l64.22-87.56a70.32,70.32,0,0,0,40.44,40.43ZM110,88a57.73,57.73,0,0,1,13-36.52L204.53,133A58,58,0,0,1,110,88Zm-1.75,59.75a6,6,0,0,1,0,8.49l-8,8a6,6,0,1,1-8.49-8.49l8-8A6,6,0,0,1,108.26,147.74Z"></path></symbol><symbol id="i-MapTrifold" viewBox="0 0 256 256"><path d="M227.69,51.27a6,6,0,0,0-5.15-1.09L160.7,65.64l-62-31a6,6,0,0,0-4.14-.45l-64,16A6,6,0,0,0,26,56V200a6,6,0,0,0,7.46,5.82L95.3,190.36l62,31a6,6,0,0,0,4.14.45l64-16A6,6,0,0,0,230,200V56A6,6,0,0,0,227.69,51.27ZM102,49.71l52,26V206.29l-52-26Zm-64,11,52-13V179.32l-52,13ZM218,195.32l-52,13V76.68l52-13Z"></path></symbol><symbol id="i-ClipboardText" viewBox="0 0 256 256"><path d="M166,152a6,6,0,0,1-6,6H96a6,6,0,0,1,0-12h64A6,6,0,0,1,166,152Zm-6-38H96a6,6,0,0,0,0,12h64a6,6,0,0,0,0-12Zm54-66V216a14,14,0,0,1-14,14H56a14,14,0,0,1-14-14V48A14,14,0,0,1,56,34H93.17a45.91,45.91,0,0,1,69.66,0H200A14,14,0,0,1,214,48ZM94,64v2h68V64a34,34,0,0,0-68,0ZM202,48a2,2,0,0,0-2-2H170.33A45.77,45.77,0,0,1,174,64v8a6,6,0,0,1-6,6H88a6,6,0,0,1-6-6V64a45.77,45.77,0,0,1,3.67-18H56a2,2,0,0,0-2,2V216a2,2,0,0,0,2,2H200a2,2,0,0,0,2-2Z"></path></symbol><symbol id="i-ChartLineUp" viewBox="0 0 256 256"><path d="M230,208a6,6,0,0,1-6,6H32a6,6,0,0,1-6-6V48a6,6,0,0,1,12,0V161.52l53.76-53.76a6,6,0,0,1,8.48,0L128,135.51,185.52,78H160a6,6,0,0,1,0-12h40a6,6,0,0,1,6,6v40a6,6,0,0,1-12,0V86.48l-61.76,61.76a6,6,0,0,1-8.48,0L96,120.49l-58,58V202H224A6,6,0,0,1,230,208Z"></path></symbol><symbol id="i-Scales" viewBox="0 0 256 256"><path d="M237.57,133.77l-32-80h0a6,6,0,0,0-6.86-3.63L134,64.52V40a6,6,0,0,0-12,0V67.19l-67.3,15a6,6,0,0,0-4.27,3.63h0v0l-32,80A6.1,6.1,0,0,0,18,168c0,21.86,23.31,30,38,30s38-8.14,38-30a6.1,6.1,0,0,0-.43-2.23L64.19,92.33,122,79.48V210H104a6,6,0,0,0,0,12h48a6,6,0,0,0,0-12H134V76.81l56.21-12.49-27.78,69.45A6.1,6.1,0,0,0,162,136c0,21.86,23.31,30,38,30s38-8.14,38-30A6.1,6.1,0,0,0,237.57,133.77ZM56,186a36.89,36.89,0,0,1-17.48-4.56c-5.37-3.13-8.15-7.18-8.49-12.37l26-64.91,26,64.91C81.06,182.85,62.58,186,56,186Zm144-32a36.89,36.89,0,0,1-17.48-4.56c-5.37-3.13-8.15-7.18-8.49-12.37l26-64.91,26,64.91C225.06,150.85,206.58,154,200,154Z"></path></symbol><symbol id="i-FirstAidKit" viewBox="0 0 256 256"><path d="M216,58H174V48a22,22,0,0,0-22-22H104A22,22,0,0,0,82,48V58H40A14,14,0,0,0,26,72V200a14,14,0,0,0,14,14H216a14,14,0,0,0,14-14V72A14,14,0,0,0,216,58ZM94,48a10,10,0,0,1,10-10h48a10,10,0,0,1,10,10V58H94ZM218,200a2,2,0,0,1-2,2H40a2,2,0,0,1-2-2V72a2,2,0,0,1,2-2H216a2,2,0,0,1,2,2Zm-60-64a6,6,0,0,1-6,6H134v18a6,6,0,0,1-12,0V142H104a6,6,0,0,1,0-12h18V112a6,6,0,0,1,12,0v18h18A6,6,0,0,1,158,136Z"></path></symbol><symbol id="i-Question" viewBox="0 0 256 256"><path d="M138,180a10,10,0,1,1-10-10A10,10,0,0,1,138,180ZM128,74c-21,0-38,15.25-38,34v4a6,6,0,0,0,12,0v-4c0-12.13,11.66-22,26-22s26,9.87,26,22-11.66,22-26,22a6,6,0,0,0-6,6v8a6,6,0,0,0,12,0v-2.42c18.11-2.58,32-16.66,32-33.58C166,89.25,149,74,128,74Zm102,54A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128Z"></path></symbol><symbol id="i-Plant" viewBox="0 0 256 256"><path d="M245.63,48A6,6,0,0,0,240,42.37c-51-3-91.88,12.42-109.35,41.26-11.63,19.21-11.38,42.68.53,65a69.42,69.42,0,0,0-15.48,30.59L95.9,159.41c8.15-16.1,8.1-32.95-.32-46.85C82.77,91.41,53,80.07,15.9,82.27a6,6,0,0,0-5.63,5.64C8.09,125,19.41,154.77,40.56,167.58A43.75,43.75,0,0,0,63.44,174a53.17,53.17,0,0,0,24-6L114,194.48V224a6,6,0,0,0,12,0V194.51A57.55,57.55,0,0,1,139.76,157c11.21,5.93,22.72,8.91,33.82,8.91a58.9,58.9,0,0,0,30.79-8.57C233.21,139.89,248.63,99,245.63,48ZM46.78,157.31C30.47,147.44,21.39,124,22,94c30-.65,53.41,8.44,63.28,24.75,5.68,9.37,6.16,20.38,1.54,31.59L60.24,123.75a6,6,0,0,0-8.49,8.49l26.62,26.61C67.16,163.47,56.15,163,46.78,157.31Zm151.38-10.22c-14.74,8.92-32.14,9.18-49.67.9l55.76-55.75a6,6,0,0,0-8.49-8.49L140,139.51c-8.28-17.53-8-34.93.9-49.66,14.52-24,49.06-37.18,93-35.75C235.33,98,222.14,132.56,198.16,147.09Z"></path></symbol><symbol id="i-Smiley" viewBox="0 0 256 256"><path d="M173.19,155c-9.92,17.16-26.39,27-45.19,27s-35.27-9.84-45.19-27a6,6,0,0,1,10.38-6c7.84,13.54,20.2,21,34.81,21s27-7.46,34.81-21a6,6,0,1,1,10.38,6ZM230,128A102,102,0,1,1,128,26,102.12,102.12,0,0,1,230,128Zm-12,0a90,90,0,1,0-90,90A90.1,90.1,0,0,0,218,128ZM92,118a10,10,0,1,0-10-10A10,10,0,0,0,92,118Zm72-20a10,10,0,1,0,10,10A10,10,0,0,0,164,98Z"></path></symbol><symbol id="i-UserSwitch" viewBox="0 0 256 256"><path d="M252.24,132.24l-24,24a6,6,0,0,1-8.48,0l-24-24a6,6,0,1,1,8.48-8.48L218,137.51V128A90,90,0,0,0,54.87,75.5a6,6,0,1,1-9.74-7A102,102,0,0,1,230,128v9.51l13.76-13.75a6,6,0,1,1,8.48,8.48ZM210.85,187.5A102,102,0,0,1,26,128v-9.51L12.24,132.24a6,6,0,0,1-8.48-8.48l24-24a6,6,0,0,1,8.48,0l24,24a6,6,0,1,1-8.48,8.48L38,118.49V128a89.65,89.65,0,0,0,24.49,61.64,77.53,77.53,0,0,1,40-31.38,46,46,0,1,1,51,0,77.49,77.49,0,0,1,40,31.41,89.35,89.35,0,0,0,7.58-9.17,6,6,0,1,1,9.74,7ZM128,154a34,34,0,1,0-34-34A34,34,0,0,0,128,154Zm0,64a90.24,90.24,0,0,0,56.57-20,66,66,0,0,0-113.13,0A89.58,89.58,0,0,0,128,218Z"></path></symbol><symbol id="i-Clock" viewBox="0 0 256 256"><path d="M128,26A102,102,0,1,0,230,128,102.12,102.12,0,0,0,128,26Zm0,192a90,90,0,1,1,90-90A90.1,90.1,0,0,1,128,218Zm62-90a6,6,0,0,1-6,6H128a6,6,0,0,1-6-6V72a6,6,0,0,1,12,0v50h50A6,6,0,0,1,190,128Z"></path></symbol><symbol id="i-NotePencil" viewBox="0 0 256 256"><path d="M228.24,59.76l-32-32a6,6,0,0,0-8.48,0l-96,96A6,6,0,0,0,90,128v32a6,6,0,0,0,6,6h32a6,6,0,0,0,4.24-1.76l96-96A6,6,0,0,0,228.24,59.76ZM125.51,154H102V130.49l66-66L191.51,88ZM200,79.51,176.49,56,192,40.49,215.51,64ZM222,128v80a14,14,0,0,1-14,14H48a14,14,0,0,1-14-14V48A14,14,0,0,1,48,34h80a6,6,0,0,1,0,12H48a2,2,0,0,0-2,2V208a2,2,0,0,0,2,2H208a2,2,0,0,0,2-2V128a6,6,0,0,1,12,0Z"></path></symbol><symbol id="i-CalendarCheck" viewBox="0 0 256 256"><path d="M208,34H182V24a6,6,0,0,0-12,0V34H86V24a6,6,0,0,0-12,0V34H48A14,14,0,0,0,34,48V208a14,14,0,0,0,14,14H208a14,14,0,0,0,14-14V48A14,14,0,0,0,208,34ZM48,46H74V56a6,6,0,0,0,12,0V46h84V56a6,6,0,0,0,12,0V46h26a2,2,0,0,1,2,2V82H46V48A2,2,0,0,1,48,46ZM208,210H48a2,2,0,0,1-2-2V94H210V208A2,2,0,0,1,208,210Zm-39.76-86.24a6,6,0,0,1,0,8.48l-48,48a6,6,0,0,1-8.48,0l-24-24a6,6,0,0,1,8.48-8.48L116,167.51l43.76-43.75A6,6,0,0,1,168.24,123.76Z"></path></symbol><symbol id="i-ArrowCounterClockwise" viewBox="0 0 256 256"><path d="M222,128a94,94,0,0,1-92.74,94H128a93.43,93.43,0,0,1-64.5-25.65,6,6,0,1,1,8.24-8.72A82,82,0,1,0,70,70l-.19.19L39.44,98H72a6,6,0,0,1,0,12H24a6,6,0,0,1-6-6V56a6,6,0,0,1,12,0V90.34L61.63,61.4A94,94,0,0,1,222,128Z"></path></symbol><symbol id="i-CaretLeft" viewBox="0 0 256 256"><path d="M164.24,203.76a6,6,0,1,1-8.48,8.48l-80-80a6,6,0,0,1,0-8.48l80-80a6,6,0,0,1,8.48,8.48L88.49,128Z"></path></symbol><symbol id="i-CaretRight" viewBox="0 0 256 256"><path d="M180.24,132.24l-80,80a6,6,0,0,1-8.48-8.48L167.51,128,91.76,52.24a6,6,0,0,1,8.48-8.48l80,80A6,6,0,0,1,180.24,132.24Z"></path></symbol><symbol id="i-SquaresFour" viewBox="0 0 256 256"><path d="M104,42H56A14,14,0,0,0,42,56v48a14,14,0,0,0,14,14h48a14,14,0,0,0,14-14V56A14,14,0,0,0,104,42Zm2,62a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2h48a2,2,0,0,1,2,2Zm94-62H152a14,14,0,0,0-14,14v48a14,14,0,0,0,14,14h48a14,14,0,0,0,14-14V56A14,14,0,0,0,200,42Zm2,62a2,2,0,0,1-2,2H152a2,2,0,0,1-2-2V56a2,2,0,0,1,2-2h48a2,2,0,0,1,2,2Zm-98,34H56a14,14,0,0,0-14,14v48a14,14,0,0,0,14,14h48a14,14,0,0,0,14-14V152A14,14,0,0,0,104,138Zm2,62a2,2,0,0,1-2,2H56a2,2,0,0,1-2-2V152a2,2,0,0,1,2-2h48a2,2,0,0,1,2,2Zm94-62H152a14,14,0,0,0-14,14v48a14,14,0,0,0,14,14h48a14,14,0,0,0,14-14V152A14,14,0,0,0,200,138Zm2,62a2,2,0,0,1-2,2H152a2,2,0,0,1-2-2V152a2,2,0,0,1,2-2h48a2,2,0,0,1,2,2Z"></path></symbol><symbol id="i-Note" viewBox="0 0 256 256"><path d="M90,96a6,6,0,0,1,6-6h64a6,6,0,0,1,0,12H96A6,6,0,0,1,90,96Zm6,38h64a6,6,0,0,0,0-12H96a6,6,0,0,0,0,12Zm32,20H96a6,6,0,0,0,0,12h32a6,6,0,0,0,0-12ZM222,48V156.69a13.94,13.94,0,0,1-4.1,9.9L166.59,217.9a13.94,13.94,0,0,1-9.9,4.1H48a14,14,0,0,1-14-14V48A14,14,0,0,1,48,34H208A14,14,0,0,1,222,48ZM48,210H154V160a6,6,0,0,1,6-6h50V48a2,2,0,0,0-2-2H48a2,2,0,0,0-2,2V208A2,2,0,0,0,48,210Zm153.52-44H166v35.52Z"></path></symbol><symbol id="i-ArrowsOut" viewBox="0 0 256 256"><path d="M214,48V96a6,6,0,0,1-12,0V62.48l-45.76,45.76a6,6,0,0,1-8.48-8.48L193.52,54H160a6,6,0,0,1,0-12h48A6,6,0,0,1,214,48ZM99.76,147.76,54,193.52V160a6,6,0,0,0-12,0v48a6,6,0,0,0,6,6H96a6,6,0,0,0,0-12H62.48l45.76-45.76a6,6,0,0,0-8.48-8.48ZM208,154a6,6,0,0,0-6,6v33.52l-45.76-45.76a6,6,0,0,0-8.48,8.48L193.52,202H160a6,6,0,0,0,0,12h48a6,6,0,0,0,6-6V160A6,6,0,0,0,208,154ZM62.48,54H96a6,6,0,0,0,0-12H48a6,6,0,0,0-6,6V96a6,6,0,0,0,12,0V62.48l45.76,45.76a6,6,0,0,0,8.48-8.48Z"></path></symbol><symbol id="i-X" viewBox="0 0 256 256"><path d="M204.24,195.76a6,6,0,1,1-8.48,8.48L128,136.49,60.24,204.24a6,6,0,0,1-8.48-8.48L119.51,128,51.76,60.24a6,6,0,0,1,8.48-8.48L128,119.51l67.76-67.75a6,6,0,0,1,8.48,8.48L136.49,128Z"></path></symbol></svg>
+<div class="stage-wrap" id="stageWrap"><div class="stage" id="stage" data-burst="14,40">
+<section class="slide dark" data-fx="spark" data-transition="fade" data-section="Opening">
+<div class="frame">
+<div class="l3a-title">
+  <div class="stack">
+    <span class="eyebrow" data-build="auto" data-fx="rise" data-i="0"><i></i>Lesson 3 · My Career Advancement Plan</span>
+    <h1 class="h1" data-build="auto" data-fx="rise" data-i="1" data-title="Career Advancement">Career <em>Advancement</em></h1>
+    <p class="lead" data-build="auto" data-fx="rise" data-i="2">Training, coaching, mentoring, and promotion, and the responsibilities of employers</p>
+  </div>
+  <div class="stairs" data-build="auto" data-fx="fade" data-i="2" aria-hidden="true">
+    <div class="stp s1 k2" style="--k:0"><span>Training</span></div><div class="stp s2 k3" style="--k:1"><span>Coaching</span></div><div class="stp s3 k4" style="--k:2"><span>Mentoring</span></div><div class="stp s4 k1" style="--k:3"><span>Promotion</span></div>
+    <span class="flag"><svg class="ic " aria-hidden="true"><use href="#i-FlagBanner"/></svg></span>
+    <span class="hop"><svg class="ic " aria-hidden="true"><use href="#i-PersonSimpleRun"/></svg></span>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="comp">
+  <span class="eyebrow" data-build="auto" data-fx="rise" data-i="0"><i></i>Learning competency</span>
+  <blockquote data-build="auto" data-fx="rise" data-i="1" data-title="Learning competency">Analyze the <em>importance</em> of workplace considerations on career success</blockquote>
+  <div class="flow f6">
+    <div class="card k2" data-build="auto" data-fx="pop" data-i="2"><div class="core"><span class="no">01</span><svg class="ic " aria-hidden="true"><use href="#i-PuzzlePiece"/></svg><span class="t">Career Path Jumble and Think Ahead</span></div></div><div class="card k3" data-build="auto" data-fx="pop" data-i="2.5"><div class="core"><span class="no">02</span><svg class="ic " aria-hidden="true"><use href="#i-Stairs"/></svg><span class="t">Training, coaching, mentoring, promotion</span></div></div><div class="card k4" data-build="auto" data-fx="pop" data-i="3"><div class="core"><span class="no">03</span><svg class="ic " aria-hidden="true"><use href="#i-UsersThree"/></svg><span class="t">Role-play, interview, career map</span></div></div><div class="card k1" data-build="auto" data-fx="pop" data-i="3.5"><div class="core"><span class="no">04</span><svg class="ic " aria-hidden="true"><use href="#i-FlagBanner"/></svg><span class="t">My Career Advancement Plan</span></div></div><div class="card k5" data-build="auto" data-fx="pop" data-i="4"><div class="core"><span class="no">05</span><svg class="ic " aria-hidden="true"><use href="#i-Briefcase"/></svg><span class="t">Responsibilities of Employers</span></div></div><div class="card k6" data-build="auto" data-fx="pop" data-i="4.5"><div class="core"><span class="no">06</span><svg class="ic " aria-hidden="true"><use href="#i-Exam"/></svg><span class="t">Job Match, journal, and quiz</span></div></div>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade" data-section="Subtopic 1: Career advancement">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Career Path Jumble</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Activity · Pairs</span></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">With a partner, <b>unscramble</b> each word and write a <b>one-sentence definition</b>. Then explain how one word relates to your <b>SHS track</b>.</p>
+<div class="jum">
+  <div class="card k2" data-build="auto" data-fx="left" data-i="1"><div class="core"><span class="rn">1</span><div class="scr" data-build="1" data-fx="none" data-i="0"><div class="letters"><span class="lt" data-from="0" data-to="0" style="--j:0">T</span><span class="lt" data-from="1" data-to="4" style="--j:4">N</span><span class="lt" data-from="2" data-to="2" style="--j:2">A</span><span class="lt" data-from="3" data-to="3" style="--j:3">I</span><span class="lt" data-from="4" data-to="6" style="--j:6">N</span><span class="lt" data-from="5" data-to="1" style="--j:1">R</span><span class="lt" data-from="6" data-to="5" style="--j:5">I</span><span class="lt" data-from="7" data-to="7" style="--j:7">G</span></div><span class="pic"><svg class="ic " aria-hidden="true"><use href="#i-ChalkboardTeacher"/></svg></span></div></div></div><div class="card k3" data-build="auto" data-fx="left" data-i="1.4"><div class="core"><span class="rn">2</span><div class="scr" data-build="2" data-fx="none" data-i="0"><div class="letters"><span class="lt" data-from="0" data-to="0" style="--j:0">C</span><span class="lt" data-from="1" data-to="4" style="--j:4">H</span><span class="lt" data-from="2" data-to="2" style="--j:2">A</span><span class="lt" data-from="3" data-to="3" style="--j:3">C</span><span class="lt" data-from="4" data-to="5" style="--j:5">I</span><span class="lt" data-from="5" data-to="6" style="--j:6">N</span><span class="lt" data-from="6" data-to="1" style="--j:1">O</span><span class="lt" data-from="7" data-to="7" style="--j:7">G</span></div><span class="pic"><svg class="ic " aria-hidden="true"><use href="#i-Target"/></svg></span></div></div></div><div class="card k1" data-build="auto" data-fx="left" data-i="1.8"><div class="core"><span class="rn">3</span><div class="scr" data-build="3" data-fx="none" data-i="0"><div class="letters"><span class="lt" data-from="0" data-to="8" style="--j:8">N</span><span class="lt" data-from="1" data-to="2" style="--j:2">O</span><span class="lt" data-from="2" data-to="6" style="--j:6">I</span><span class="lt" data-from="3" data-to="5" style="--j:5">T</span><span class="lt" data-from="4" data-to="4" style="--j:4">O</span><span class="lt" data-from="5" data-to="3" style="--j:3">M</span><span class="lt" data-from="6" data-to="7" style="--j:7">O</span><span class="lt" data-from="7" data-to="1" style="--j:1">R</span><span class="lt" data-from="8" data-to="0" style="--j:0">P</span></div><span class="pic"><svg class="ic " aria-hidden="true"><use href="#i-TrendUp"/></svg></span></div></div></div><div class="card k4" data-build="auto" data-fx="left" data-i="2.2"><div class="core"><span class="rn">4</span><div class="scr" data-build="4" data-fx="none" data-i="0"><div class="letters"><span class="lt" data-from="0" data-to="3" style="--j:3">T</span><span class="lt" data-from="1" data-to="4" style="--j:4">O</span><span class="lt" data-from="2" data-to="0" style="--j:0">M</span><span class="lt" data-from="3" data-to="1" style="--j:1">E</span><span class="lt" data-from="4" data-to="5" style="--j:5">R</span><span class="lt" data-from="5" data-to="2" style="--j:2">N</span><span class="lt" data-from="6" data-to="6" style="--j:6">I</span><span class="lt" data-from="7" data-to="8" style="--j:8">G</span><span class="lt" data-from="8" data-to="7" style="--j:7">N</span></div><span class="pic"><svg class="ic " aria-hidden="true"><use href="#i-Handshake"/></svg></span></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Guide Questions</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Career Path Jumble</span></div>
+<div class="grid g2 gq sm q4">
+  <div class="card k2" data-build="auto" data-fx="pop" data-i="1"><div class="core"><span class="n">1</span><p>What do these words <b>mean</b> to you?</p></div></div><div class="card k3" data-build="auto" data-fx="pop" data-i="1.4"><div class="core"><span class="n">2</span><p>How are they related to your <b>future career</b>?</p></div></div><div class="card k1" data-build="auto" data-fx="pop" data-i="1.8"><div class="core"><span class="n">3</span><p>Have you seen these in real life, maybe with your <b>parents or guardians</b>?</p></div></div><div class="card k4" data-build="auto" data-fx="pop" data-i="2.2"><div class="core"><span class="n">4</span><p><b>Think ahead:</b> why is it important to have a <b>plan</b> for your future career?</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide dark" data-fx="spark" data-transition="fade" data-section="Discussion">
+<div class="frame">
+<div class="div">
+  <span class="no" data-build="auto" data-fx="fade" data-i="0">01</span>
+  <div class="stack">
+    <span class="eyebrow" data-build="auto" data-fx="rise" data-i="1"><i></i>Discussion</span>
+    <h2 class="h1" data-build="auto" data-fx="rise" data-i="2">Training, Coaching, Mentoring, and Promotion</h2>
+    <p class="lead" data-build="auto" data-fx="rise" data-i="3">Important aspects of career development: they help employees improve their skills, grow professionally, and achieve career goals</p>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Training">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">What Is Training?</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Training</span></div>
+<div class="bento k2">
+  <div class="card k2" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Definition</span><p class="big-def">Training is a <b>planned process</b> that helps employees learn <b>new knowledge and skills</b>. It improves work performance and prepares individuals for their job responsibilities.</p><span class="chip tag k2"><svg class="ic " aria-hidden="true"><use href="#i-Sparkle"/></svg>Before or during employment</span><svg class="ic hero" aria-hidden="true"><use href="#i-ChalkboardTeacher"/></svg></div></div>
+  <div class="card k2" data-build="auto" data-fx="right" data-i="2"><div class="core"><span class="cap">Why it matters</span><p>Employees perform their tasks <b>effectively and confidently</b>.</p></div></div><div class="card k2" data-build="auto" data-fx="right" data-i="2.5"><div class="core"><span class="cap">Results</span><p><b>Higher productivity</b> and <b>fewer mistakes</b> in the workplace.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Three Types of Training</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Training</span></div>
+<div class="types">
+  <div class="card k5" style="--rot:-1deg" data-build="auto" data-fx="drop" data-i="1"><div class="core"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-Chalkboard"/></svg></span><span class="t">Formal Training</span><p>Organized and follows a <b>structured program</b>.</p><div class="chips"><span class="chip k5">Seminars</span><span class="chip k5">Workshops</span><span class="chip k5">Classroom-based learning</span></div></div></div>
+  <div class="card k2" style="--rot:0.8deg" data-build="auto" data-fx="drop" data-i="1.6"><div class="core"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-Wrench"/></svg></span><span class="t">On-the-Job Training</span><p>In the <b>actual work environment</b>: employees learn by performing real tasks, guided by experienced workers. It builds <b>practical skills</b>.</p></div></div>
+  <div class="card k6" style="--rot:-0.6deg" data-build="auto" data-fx="drop" data-i="2.2"><div class="core"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-Laptop"/></svg></span><span class="t">Online Training</span><p>Uses <b>digital platforms</b>. Learners study at their own pace and from different locations, so it is <b>flexible and accessible</b>.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Coaching and mentoring">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Coaching and Mentoring</h2></div>
+<div class="grid g2 cm">
+  <div class="card k3" data-build="auto" data-fx="pop" data-i="1"><div class="core"><div class="top"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-Target"/></svg></span><span class="t">Coaching</span></div><p>A coach helps a person <b>improve specific skills</b> or <b>achieve short-term goals</b>, with guidance, feedback, and encouragement.</p><p class="why2"><b>Purpose:</b> solve work-related challenges and keep improving through <b>regular feedback</b>.</p></div></div>
+  <div class="card k4" data-build="auto" data-fx="pop" data-i="1.6"><div class="core"><div class="top"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-Handshake"/></svg></span><span class="t">Mentoring</span></div><p>A <b>long-term relationship</b> in which an experienced person shares knowledge, advice, and life experiences.</p><p class="why2"><b>Importance:</b> better career decisions, confidence, and a <b>role model</b>.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Coaching vs. Mentoring</h2></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">Both provide guidance but have <b>different purposes</b>.</p>
+<div class="vn" data-build="auto" data-fx="fade" data-i="1">
+  <span class="el a"></span><span class="el b"></span>
+  <div class="col a"><span class="t">Coaching</span><p>Specific skills</p><p>Short-term goals</p><p>Current performance</p></div>
+  <div class="col mid"><span class="t">Both</span><p>Guidance</p><p>Growth and improvement</p><p>Learning, confidence, professional development</p><p>Trust, communication, support</p></div>
+  <div class="col b"><span class="t">Mentoring</span><p>Long-term career development</p><p>Personal development</p><p>A role model</p></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Promotion">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">What Is Promotion?</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Promotion</span></div>
+<div class="bento k1">
+  <div class="card k1" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Definition</span><p class="big-def">Promotion is the <b>advancement</b> of an employee to a <b>higher position</b> within an organization. It usually comes with greater responsibilities and benefits.</p><span class="chip tag k1"><svg class="ic " aria-hidden="true"><use href="#i-Sparkle"/></svg>Recognizes performance and potential</span><svg class="ic hero" aria-hidden="true"><use href="#i-TrendUp"/></svg></div></div>
+  <div class="card k1" data-build="auto" data-fx="right" data-i="2"><div class="core"><span class="cap">Importance</span><p><b>Motivates</b> employees and <b>rewards</b> hard work, dedication, and good performance.</p></div></div><div class="card k1" data-build="auto" data-fx="right" data-i="2.5"><div class="core"><span class="cap">Growth</span><p>Provides opportunities for <b>career growth</b>.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Getting Promoted</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Promotion</span></div>
+<div class="split" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div class="card k1" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Criteria for promotion</span><p class="sub-lead">Organizations consider several factors before promoting an employee:</p><div class="crit"><span class="chip k1" data-build="auto" data-fx="pop" data-i="1.5">Job performance</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="1.75">Skills</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="2">Experience</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="2.25">Attendance</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="2.5">Leadership ability</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="2.75">Positive attitude</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="3">Teamwork</span></div></div></div>
+  <div class="card k2" data-build="auto" data-fx="right" data-i="2"><div class="core"><span class="cap">Preparing for promotion</span><div class="ckl"><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Keep learning and improving your skills</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Complete tasks responsibly</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Demonstrate professionalism</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Seek feedback</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Accept challenges</button></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Career Growth Through Development</h2></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">They <b>work together</b> to support career growth. Continuous learning leads to greater success in the workplace.</p>
+<div class="climb">
+  <div class="card k2" style="--h:64%" data-build="1" data-fx="rise" data-i="0"><div class="core"><svg class="ic big" aria-hidden="true"><use href="#i-ChalkboardTeacher"/></svg><span class="t">Training</span><p>A new employee attends training to learn job responsibilities.</p></div></div><div class="card k3" style="--h:76%" data-build="2" data-fx="rise" data-i="0"><div class="core"><svg class="ic big" aria-hidden="true"><use href="#i-Target"/></svg><span class="t">Coaching</span><p>A coach helps improve work performance.</p></div></div><div class="card k4" style="--h:88%" data-build="3" data-fx="rise" data-i="0"><div class="core"><svg class="ic big" aria-hidden="true"><use href="#i-Handshake"/></svg><span class="t">Mentoring</span><p>A mentor provides career advice.</p></div></div><div class="card k1" style="--h:100%" data-burst data-build="4" data-fx="rise" data-i="0"><div class="core"><svg class="ic big" aria-hidden="true"><use href="#i-Crown"/></svg><span class="t">Promotion</span><p>After demonstrating excellent performance, the employee is promoted.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Key Takeaways</h2></div>
+<div class="grid g3 take">
+  <div class="card k2" data-build="auto" data-fx="pop" data-i="1"><div class="core"><span class="n">1</span><p>Training develops <b>knowledge and skills</b> for better performance.</p></div></div><div class="card k3" data-build="auto" data-fx="pop" data-i="1.5"><div class="core"><span class="n">2</span><p>Coaching improves <b>specific abilities</b>, while mentoring supports <b>long-term growth</b>.</p></div></div><div class="card k1" data-build="auto" data-fx="pop" data-i="2"><div class="core"><span class="n">3</span><p>Promotion rewards employees who consistently show <b>competence, commitment, and readiness</b> for greater responsibilities.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Activities">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Scenario Role-Play</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Groups of four</span></div>
+<div class="split" style="grid-template-columns:minmax(0,0.92fr) minmax(0,1.08fr)">
+  <div class="card k5" data-build="auto" data-fx="rise" data-i="1"><div class="core"><ol class="ol">
+    <li>Form a <b>group of four</b>.</li>
+    <li>Choose <b>one of the three</b> scenarios.</li>
+    <li>Prepare and perform a <b>role-play</b> that shows an appropriate solution.</li>
+    <li>Show your understanding of the <b>assigned concept</b>.</li>
+    <li>Be ready to present your role-play to the class.</li>
+  </ol></div></div>
+  <div class="scen">
+    <button class="ck k2" type="button" aria-pressed="false" style="--rot:-0.8deg" data-build="auto" data-fx="right" data-i="1.5"><span class="chip tag k2">Scenario 1 · Training</span><p>A new IT graduate needs to learn a new <b>programming language</b> for a project.</p></button><button class="ck k3" type="button" aria-pressed="false" style="--rot:0.6deg" data-build="auto" data-fx="right" data-i="2"><span class="chip tag k3">Scenario 2 · Coaching/Mentoring</span><p>A learner leader struggles with <b>public speaking</b> and seeks advice.</p></button><button class="ck k1" type="button" aria-pressed="false" style="--rot:-0.4deg" data-build="auto" data-fx="right" data-i="2.5"><span class="chip tag k1">Scenario 3 · Promotion</span><p>An employee wants to apply for a promotion to a <b>supervisory role</b>.</p></button>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Career Interview Simulation</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Pairs</span></div>
+<div class="stack fill">
+  <div class="roles">
+    <div class="card k3" data-build="auto" data-fx="left" data-i="1"><div class="core"><div class="top"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-UserCircle"/></svg></span><span class="t">Job candidate</span></div><p>Answer the interview questions about your <b>career goals</b> and explain how <b>training, mentoring, and promotion</b> can help you achieve them.</p></div></div>
+    <div class="card k5" data-build="auto" data-fx="right" data-i="1.5"><div class="core"><div class="top"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-MicrophoneStage"/></svg></span><span class="t">Interviewer</span></div><p>Ask the questions and give <b>constructive feedback</b> after the interview.</p></div></div>
+  </div>
+  <div class="strip">
+    <div class="card k5" data-build="auto" data-fx="pop" data-i="2"><div class="core"><span class="sn">1</span><p>Find a partner</p></div></div><div class="card k5" data-build="auto" data-fx="pop" data-i="2.4"><div class="core"><span class="sn">2</span><p>Decide your roles</p></div></div><div class="card k5" data-build="auto" data-fx="pop" data-i="2.8"><div class="core"><span class="sn">3</span><p>Interview, then feedback</p></div></div><div class="card k5" data-build="auto" data-fx="pop" data-i="3.2"><div class="core"><span class="sn">4</span><p>Switch roles and repeat</p></div></div>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Career Map and Advancement Plan</h2></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">Use <b>one whole sheet</b> of paper for each.</p>
+<div class="split mp" style="grid-template-columns:minmax(0,0.8fr) minmax(0,1.2fr)">
+  <div class="card k5" data-build="auto" data-fx="rise" data-i="1"><div class="core"><div class="top"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-MapTrifold"/></svg></span><span class="t">Career Map</span></div><ol class="ol">
+    <li>Start with your <b>current position as a student</b>.</li>
+    <li>Show your <b>desired career path</b> and the stages for training, mentoring, and promotion.</li>
+    <li><b>Label</b> each stage; keep it neat and organized.</li>
+  </ol></div></div>
+  <div class="card k1" data-build="auto" data-fx="right" data-i="1.5"><div class="core"><div class="top"><span class="badge"><svg class="ic " aria-hidden="true"><use href="#i-FlagBanner"/></svg></span><span class="t">My Career Advancement Plan</span></div><ol class="ol">
+    <li>Identify your <b>dream career</b>.</li>
+    <li>List the <b>skills and knowledge</b> needed for that career.</li>
+    <li>Outline a <b>training plan</b> (courses or skills to learn).</li>
+    <li>Identify a <b>potential mentor</b> (person or professional field).</li>
+    <li>Enumerate the <b>promotions</b> or career milestones you hope to reach.</li>
+  </ol></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide dark" data-fx="spark" data-transition="fade" data-section="Subtopic 2: Responsibilities of employers">
+<div class="frame">
+<div class="resp-title">
+  <div class="stack">
+    <span class="eyebrow" data-build="auto" data-fx="rise" data-i="0"><i></i>Lesson 3 · Subtopic 2</span>
+    <h1 class="h1" data-build="auto" data-fx="rise" data-i="1" data-title="Responsibilities of Employers">Responsibilities of <em>Employers</em></h1>
+    <p class="lead" data-build="auto" data-fx="rise" data-i="2">What makes a workplace safe, fair, and productive</p>
+  </div>
+  <div class="resp-art" aria-hidden="true">
+    <div class="rt k5" style="--i2:0" data-build="auto" data-fx="drop" data-i="2"><svg class="ic " aria-hidden="true"><use href="#i-ClipboardText"/></svg><span>Job expectations</span></div><div class="rt k2" style="--i2:1" data-build="auto" data-fx="drop" data-i="2.5"><svg class="ic " aria-hidden="true"><use href="#i-ChartLineUp"/></svg><span>Productivity</span></div><div class="rt k3" style="--i2:2" data-build="auto" data-fx="drop" data-i="3"><svg class="ic " aria-hidden="true"><use href="#i-Scales"/></svg><span>Fair discipline</span></div><div class="rt k1" style="--i2:3" data-build="auto" data-fx="drop" data-i="3.5"><svg class="ic " aria-hidden="true"><use href="#i-FirstAidKit"/></svg><span>Health and safety</span></div>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Activities">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Guess the Picture</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Activity · Pairs</span></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">Look at the pictures, think about what you <b>notice</b>, discuss with a <b>partner</b>, and be ready to share.</p>
+<div class="photos">
+  <figure class="ph" data-build="1" data-fx="pop" data-i="0"><img src="img/w1.jpg" alt="Workplace picture 1"><span class="pn2">1</span></figure><figure class="ph" data-build="2" data-fx="pop" data-i="0"><img src="img/w2.jpg" alt="Workplace picture 2"><span class="pn2">2</span></figure><figure class="ph" data-build="3" data-fx="pop" data-i="0"><img src="img/w3.jpg" alt="Workplace picture 3"><span class="pn2">3</span></figure>
+</div>
+<div class="gq3"><p class="gqp" data-build="4" data-fx="rise" data-i="0"><b class="qnum">1</b><span>What do you <b>notice</b> about these workplaces?</span></p><p class="gqp" data-build="4" data-fx="rise" data-i="1"><b class="qnum">2</b><span>How do these conditions affect the <b>workers’ success</b>?</span></p><p class="gqp" data-build="4" data-fx="rise" data-i="2"><b class="qnum">3</b><span>Would you want to work in these offices? <b>Why?</b></span></p></div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Real-Life Story Reflection</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Activity</span></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">Suggest what makes a workplace <b>safe</b>, <b>fair</b>, and <b>productive</b>, from what you know or have observed.</p>
+<div class="split jq story2" style="grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr)">
+  <div class="card k1" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Maria’s story</span><p class="story">Maria got her first job in a small printing shop. She worked hard and enjoyed learning new skills, but her employer <b>did not provide safety equipment</b> for the heavy printing machines. One day, a co-worker had a minor accident because there were no proper <b>protective gloves</b>. Maria realized how important workplace safety rules are, for the company’s success and for the workers’ health and future careers.</p></div></div>
+  <div class="card k5" data-build="auto" data-fx="right" data-i="1.2"><div class="core"><span class="cap">Processing questions</span><div class="jrow" data-build="auto" data-fx="right" data-i="1.5"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>What can we learn from Maria about <b>safety</b> in the workplace?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="1.9"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How can <b>fairness and equal treatment</b> create a positive work environment?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="2.3"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How can a safe and fair workplace lead to greater <b>productivity</b>?</p></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Case Study Snapshots</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Activity</span></div>
+<div class="tabbox" data-lv="1" data-build="auto" data-fx="rise" data-i="1">
+  <div class="lv-row tabs3"><button class="lv-btn k5" type="button" data-lv="1" aria-pressed="true"><b>1</b>Anna’s duties</button><button class="lv-btn k2" type="button" data-lv="2" aria-pressed="false"><b>2</b>Automation</button><button class="lv-btn k3" type="button" data-lv="3" aria-pressed="false"><b>3</b>Mark’s lateness</button></div>
+  <div class="panes"><div class="pane split jq" data-lv="1" style="grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr)"><div class="card k5"><div class="core"><span class="cap">Scenario 1</span><p class="story">Anna started working in a clothing shop, but her manager <b>did not explain her specific duties</b>. Sometimes she was asked to clean, other times to arrange stocks, and later to handle customers. She felt confused and made mistakes.</p></div></div><div class="card k5"><div class="core"><span class="cap">Processing questions</span><div class="jrow"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>What role of the employer was <b>missing</b> in this scenario?</p></div><div class="jrow"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How could clear job expectations affect Anna’s <b>success at work</b>?</p></div></div></div></div><div class="pane split jq" data-lv="2" style="grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr)"><div class="card k2"><div class="core"><span class="cap">Scenario 2</span><p class="story">A printing business owner adopted <b>workflow automation software</b>. Instead of manually recording each client order, employees used the system to track deadlines and payments. Work became faster, errors decreased, and customers were more satisfied.</p></div></div><div class="card k2"><div class="core"><span class="cap">Processing questions</span><div class="jrow"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How did <b>technology</b> improve the productivity of the workplace?</p></div><div class="jrow"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>If you were an employee here, how would this system make your job <b>easier</b>?</p></div></div></div></div><div class="pane split jq" data-lv="3" style="grid-template-columns:minmax(0,1.05fr) minmax(0,0.95fr)"><div class="card k3"><div class="core"><span class="cap">Scenario 3</span><p class="story">Mark, an employee in a delivery company, was always late. Instead of firing him immediately, his supervisor first <b>talked to him</b>, explained the problem, and gave him a chance to improve by adjusting his schedule. Mark improved and became more reliable.</p></div></div><div class="card k3"><div class="core"><span class="cap">Processing questions</span><div class="jrow"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>What did the supervisor do to ensure discipline was <b>fair</b>?</p></div><div class="jrow"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How can fair discipline benefit <b>both</b> the company and the worker?</p></div></div></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Data to Story</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Small café</span></div>
+<div class="split jq" style="grid-template-columns:minmax(0,1.15fr) minmax(0,0.85fr)">
+  <div class="card k2" data-build="auto" data-fx="rise" data-i="1"><div class="core"><div class="dts"><span class="h">Workplace indicator</span><span class="h">Before</span><span class="h">After</span>
+    <span class="lab">Average number of customers per day</span><span class="v"><b><span class="count" data-to="30">30</span></b><i style="--w:60%"></i></span><span class="v after"><b><span class="count" data-to="50">50</span></b><i style="--w:100%"></i></span><span class="lab">Employee absences per month</span><span class="v"><b><span class="count" data-to="6">6</span></b><i style="--w:100%"></i></span><span class="v after"><b><span class="count" data-to="2">2</span></b><i style="--w:33%"></i></span><span class="lab">Customer satisfaction score</span><span class="v"><b><span class="count" data-to="60">60</span>%</b><i style="--w:60%"></i></span><span class="v after"><b><span class="count" data-to="90">90</span>%</b><i style="--w:90%"></i></span></div></div></div>
+  <div class="card k5" data-build="auto" data-fx="right" data-i="1.2"><div class="core"><span class="cap">Analyze, then answer</span><div class="jrow" data-build="auto" data-fx="right" data-i="1.5"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>What changes do you think the café owner made to <b>increase customers</b> and <b>reduce absences</b>?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="1.9"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How does this show that better workplace practices lead to <b>success for both</b> the business and its employees?</p></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide dark" data-fx="spark" data-transition="fade" data-section="Employer responsibilities">
+<div class="frame">
+<div class="div">
+  <span class="no" data-build="auto" data-fx="fade" data-i="0">02</span>
+  <div class="stack">
+    <span class="eyebrow" data-build="auto" data-fx="rise" data-i="1"><i></i>Discussion</span>
+    <h2 class="h1" data-build="auto" data-fx="rise" data-i="2">Responsibilities of Employers</h2>
+    <p class="lead" data-build="auto" data-fx="rise" data-i="3">Job expectations, productivity, discipline, and health and safety</p>
+  </div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Setting Job Expectations</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>1 of 2</span></div>
+<div class="grid g2 exp">
+  <div class="card k5" data-build="auto" data-fx="pop" data-i="1"><div class="core"><div class="top"><span class="xn">01</span><span class="t">Define Major Job Duties Clearly</span></div><p>A detailed job description separates <b>essential duties</b> from secondary or peripheral tasks.</p><span class="cap">A good template includes</span><div class="chips"><span class="chip k5">Job title</span><span class="chip k5">Day-to-day responsibilities</span><span class="chip k5">Required qualifications</span><span class="chip k5">Expected outcomes</span><span class="chip k5">Reporting lines</span></div></div></div>
+  <div class="card k2" data-build="auto" data-fx="pop" data-i="1.6"><div class="core"><div class="top"><span class="xn">02</span><span class="t">Communicate Expectations Effectively</span></div><p>Clearly, specifically, and consistently, through:</p><div class="chips"><span class="chip k2">Orientation</span><span class="chip k2">Employee handbook</span><span class="chip k2">Performance standards</span><span class="chip k2">Regular review</span></div><p><b>Realistic job previews</b> show the positives and the challenges, building trust and reducing turnover.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Setting Job Expectations</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>2 of 2</span></div>
+<div class="stack fill">
+  <div class="grid g2 exp">
+    <div class="card k3" data-build="auto" data-fx="pop" data-i="1"><div class="core"><div class="top"><span class="xn">03</span><span class="t">Provide Support, Resources, and Feedback</span></div><p>Supply adequate <b>training, tools, materials</b>, and access to resources.</p><p>Offer <b>regular feedback and recognition</b>.</p></div></div>
+    <div class="card k1" data-build="auto" data-fx="pop" data-i="1.6"><div class="core"><div class="top"><span class="xn">04</span><span class="t">Build Role Clarity and Accountability</span></div><p>Clear roles <b>reduce confusion</b> and conflict and improve collaboration.</p><p>Assigned leaders who oversee performance <b>promote accountability</b>.</p></div></div>
+  </div>
+  <div class="whyrow"><span class="cap" data-build="auto" data-fx="fade" data-i="2.2">Why good expectation-setting matters</span><div class="why-chips"><span class="chip k2" data-build="auto" data-fx="pop" data-i="2.4"><svg class="ic " aria-hidden="true"><use href="#i-ChartLineUp"/></svg>Improves productivity</span><span class="chip k3" data-build="auto" data-fx="pop" data-i="2.6999999999999997"><svg class="ic " aria-hidden="true"><use href="#i-Plant"/></svg>Supports professional growth</span><span class="chip k4" data-build="auto" data-fx="pop" data-i="3"><svg class="ic " aria-hidden="true"><use href="#i-UsersThree"/></svg>Reduces turnover</span><span class="chip k1" data-build="auto" data-fx="pop" data-i="3.3"><svg class="ic " aria-hidden="true"><use href="#i-Scales"/></svg>Creates fairness</span></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Productivity">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Ensuring Workplace Productivity</h2></div>
+<div class="grid prod3" style="grid-template-columns:minmax(0,1fr) minmax(0,0.85fr) minmax(0,1.15fr)">
+  <div class="card k2" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">What it is</span><p class="bp">The <b>efficiency</b> of turning <b>inputs</b> (materials, labor hours) into <b>outputs</b> (goods or services).</p><div class="formula sm"><span class="res">Productivity</span><span class="op">=</span><span class="tok k2">Average output</span><span class="bar2"></span><span class="tok k5">Total inputs</span></div></div></div>
+  <div class="card k5" data-build="auto" data-fx="rise" data-i="1.4"><div class="core"><span class="cap">Track it with KPIs</span><div class="kpi"><div class="kp" data-build="auto" data-fx="left" data-i="1.6"><svg class="ic " aria-hidden="true"><use href="#i-Smiley"/></svg><span>Customer satisfaction score</span></div><div class="kp" data-build="auto" data-fx="left" data-i="1.9000000000000001"><svg class="ic " aria-hidden="true"><use href="#i-UserSwitch"/></svg><span>Employee turnover rate</span></div><div class="kp" data-build="auto" data-fx="left" data-i="2.2"><svg class="ic " aria-hidden="true"><use href="#i-Clock"/></svg><span>Labor utilization rate</span></div></div></div></div>
+  <div class="card k3" data-build="auto" data-fx="right" data-i="1.8"><div class="core"><span class="cap">Improve it</span><div class="ckl"><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Use technology to your advantage</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Communicate effectively</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Encourage employee wellness</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Provide learning and development</button><button class="ck" type="button" aria-pressed="false"><span class="box"><svg class="ic " aria-hidden="true"><use href="#i-Check"/></svg></span>Offer flexibility</button></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Discipline">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Implementing Employee Discipline</h2></div>
+<p class="sub-lead" data-build="auto" data-fx="fade" data-i="0.5">A <b>management prerogative</b>, done in <b>good faith</b> with a penalty <b>commensurate with the offense</b>, and justified only if legitimate and <b>not oppressive</b>.</p>
+<div class="grid disc3" style="grid-template-columns:minmax(0,0.95fr) minmax(0,0.9fr) minmax(0,1.15fr)">
+  <div class="card k3" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Management prerogative</span><p class="bp">Employers may regulate all aspects of employment, from <b>hiring</b> to <b>discipline, dismissal, and recall</b>.</p><p class="bp">Violators face penalties under <b>company rules</b> and the <b>Labor Code</b>.</p></div></div>
+  <div class="card k5" data-build="auto" data-fx="rise" data-i="1.4"><div class="core"><span class="cap">Investigation</span><ol class="abc"><li><b class="l">a</b><span>Management decides <b>how to investigate</b></span></li><li><b class="l">b</b><span>A <b>preparatory investigation</b> is not yet covered by the twin-notice rule</span></li><li><b class="l">c</b><span><b>Due process</b> is required</span></li></ol></div></div>
+  <div class="card k1" data-build="auto" data-fx="right" data-i="1.8"><div class="core"><span class="cap">Imposing penalties</span><ol class="abc"><li><b class="l">a</b><span><b>Good faith</b></span></li><li><b class="l">b</b><span>Penalty <b>commensurate</b> with the offense</span></li><li><b class="l">c</b><span>Consider <b>length of service</b> and number of infractions</span></li><li><b class="l">d</b><span><b>Dismissal</b> as the last resort</span></li><li><b class="l">e</b><span>Employer decides whether to be strict</span></li></ol></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Health and safety">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Occupational Health and Safety</h2></div>
+<div class="split" style="grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr)">
+  <div class="card k1" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Minimum OSH programs</span><ol class="abc big"><li data-build="auto" data-fx="left" data-i="1.5"><b class="l">a</b><span>Occupational Accident and Illness <b>Prevention</b> Program</span></li><li data-build="auto" data-fx="left" data-i="1.9"><b class="l">b</b><span>Medical Services Assistance and <b>Rehabilitation</b> Program</span></li><li data-build="auto" data-fx="left" data-i="2.3"><b class="l">c</b><span>Occupational Accident and Illness <b>Surveillance</b> Program</span></li></ol></div></div>
+  <div class="card k2" data-build="auto" data-fx="right" data-i="1.5"><div class="core"><span class="cap">Health and wellness</span><p class="bp">The promotion and practice of <b>health and wellness</b> in the workplace shall be ensured, as provided in:</p><div class="chips"><span class="chip k2">CSC MC No. 38, s. 1992</span><span class="chip k2">CSC MC No. 06, s. 1995</span><span class="chip k2">CSC MC No. 21, s. 2009</span></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Processing Questions</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Discussion</span></div>
+<div class="grid g2 gq sm q4">
+  <div class="card k5" data-build="auto" data-fx="pop" data-i="1"><div class="core"><span class="n">1</span><p>Do employees perform better when their job roles are <b>clearly explained</b>? Why?</p></div></div><div class="card k2" data-build="auto" data-fx="pop" data-i="1.4"><div class="core"><span class="n">2</span><p>Can <b>technology</b> enhance overall productivity? Give one example.</p></div></div><div class="card k3" data-build="auto" data-fx="pop" data-i="1.8"><div class="core"><span class="n">3</span><p>Should an employee be <b>dismissed outright</b> for a first offense or lapse? Why?</p></div></div><div class="card k1" data-build="auto" data-fx="pop" data-i="2.2"><div class="core"><span class="n">4</span><p>Does a <b>safe and healthy</b> workplace contribute to career success? Explain.</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Job Match Challenge">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Job Match Challenge</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Individual</span></div>
+<div class="split" style="grid-template-columns:minmax(0,0.78fr) minmax(0,1.22fr)">
+  <div class="card k5" data-build="auto" data-fx="rise" data-i="1"><div class="core"><ol class="ol">
+    <li>Match each job with <b>at least two</b> employer responsibilities.</li>
+    <li>Write on a <b>whole sheet</b> of paper.</li>
+    <li>Explain in <b>2–3 sentences</b> why they matter for that job.</li>
+  </ol></div></div>
+  <div class="card k3" data-build="auto" data-fx="right" data-i="1.2"><div class="core"><span class="cap">Job descriptions</span><div class="jobs"><p data-build="auto" data-fx="right" data-i="1.5"><b>1. Teacher</b> – facilitates learning, prepares lessons, assesses learners, maintains classroom discipline</p><p data-build="auto" data-fx="right" data-i="1.8"><b>2. Cashier</b> – handles money, operates the cash register, assists customers at checkout</p><p data-build="auto" data-fx="right" data-i="2.1"><b>3. Nurse</b> – provides patient care, administers medicines, monitors health conditions, assists doctors</p><p data-build="auto" data-fx="right" data-i="2.4"><b>4. Construction Worker</b> – does manual labor on building projects, follows safety protocols, uses equipment and tools</p><p data-build="auto" data-fx="right" data-i="2.7"><b>5. IT Specialist</b> – manages computer systems, troubleshoots issues, ensures cybersecurity, supports staff</p></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Employer Responsibilities</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Job Match Challenge</span></div>
+<div class="grid g3 resp6">
+  <div class="card k5" data-build="auto" data-fx="pop" data-i="1"><div class="core"><div class="top"><span class="lt2">a</span><span class="t">Define Major Job Duties Clearly</span></div><p>A detailed job description of essential and secondary tasks</p></div></div><div class="card k2" data-build="auto" data-fx="pop" data-i="1.3"><div class="core"><div class="top"><span class="lt2">b</span><span class="t">Communicate Expectations Effectively</span></div><p>Goals, standards, and rules shared consistently</p></div></div><div class="card k3" data-build="auto" data-fx="pop" data-i="1.6"><div class="core"><div class="top"><span class="lt2">c</span><span class="t">Provide Support, Resources, and Feedback</span></div><p>Training, tools, materials; feedback and recognition</p></div></div><div class="card k4" data-build="auto" data-fx="pop" data-i="1.9"><div class="core"><div class="top"><span class="lt2">d</span><span class="t">Build Role Clarity and Accountability</span></div><p>No overlapping roles; clear reporting lines</p></div></div><div class="card k6" data-build="auto" data-fx="pop" data-i="2.2"><div class="core"><div class="top"><span class="lt2">e</span><span class="t">Implement Fair Discipline</span></div><p>Clear, fair, and proportional penalties</p></div></div><div class="card k1" data-build="auto" data-fx="pop" data-i="2.5"><div class="core"><div class="top"><span class="lt2">f</span><span class="t">Observe Occupational Health and Safety</span></div><p>Safe workplace, safety gear, health checks, training</p></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Sample Answer</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>Job Match Challenge</span></div>
+<div class="split jq sample" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <div class="card k4" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Job: Construction Worker</span><div class="chips"><span class="chip k5"><b>a</b> Define Major Job Duties Clearly</span><span class="chip k1"><b>f</b> Observe Occupational Health and Safety</span></div><p class="story">Construction work is <b>dangerous</b> and involves different tasks like carrying materials, operating equipment, and following building plans. Employers must give <b>clear job duties</b> and prioritize <b>safety measures</b> to prevent accidents.</p></div></div>
+  <div class="card k3" data-build="auto" data-fx="right" data-i="1.2"><div class="core"><span class="cap">Processing questions</span><div class="jrow" data-build="auto" data-fx="right" data-i="1.5"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>Why should employers <b>clearly define</b> tasks and responsibilities for different roles?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="1.9"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How can <b>unclear or missing</b> expectations affect the employee and the company?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="2.3"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>What <b>ethical issues</b> arise when workplace practices are unfair or irresponsible?</p></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="rise" data-section="Reflection journal">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Reflection Journal</h2><span class="eyebrow" data-build="auto" data-fx="fade" data-i="0.5"><i></i>One week</span></div>
+<div class="split jq" style="grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr)">
+  <div class="card k4" data-build="auto" data-fx="rise" data-i="1"><div class="core"><span class="cap">Keep a journal</span><p>Keep a journal for <b>one week</b> where you write about your learnings about the <b>Responsibilities of Employers</b>.</p><div class="chips" style="margin-top:auto"><span class="chip k4"><svg class="ic " aria-hidden="true"><use href="#i-NotePencil"/></svg>3–5 sentences per entry</span><span class="chip k1"><svg class="ic " aria-hidden="true"><use href="#i-CalendarCheck"/></svg>Submit at the end of the week</span></div></div></div>
+  <div class="card k3" data-build="auto" data-fx="right" data-i="1.2"><div class="core"><span class="cap">Guide questions</span><div class="jrow" data-build="auto" data-fx="right" data-i="1.5"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How do training, coaching/mentoring, and promotion contribute to <b>career advancement</b>?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="1.9"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>Which of these do you see as <b>most important</b> in your chosen career?</p></div><div class="jrow" data-build="auto" data-fx="right" data-i="2.3"><svg class="ic " aria-hidden="true"><use href="#i-Question"/></svg><p>How can you start <b>preparing</b> for career advancement now?</p></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide light" data-fx="none" data-transition="fade">
+<div class="frame">
+<div class="hd"><h2 class="h2" data-build="auto" data-fx="rise" data-i="0">Reflection Journal Rubric</h2></div>
+<div class="rubric k5" data-lv="4" data-build="auto" data-fx="rise" data-i="1">
+  <div class="lv-row"><button class="lv-btn" type="button" data-lv="4" aria-pressed="true"><b>4</b>Excellent</button><button class="lv-btn" type="button" data-lv="3" aria-pressed="false"><b>3</b>Good</button><button class="lv-btn" type="button" data-lv="2" aria-pressed="false"><b>2</b>Fair</button><button class="lv-btn" type="button" data-lv="1" aria-pressed="false"><b>1</b>Needs Improvement</button></div>
+  <div class="rub-rows"><div class="card k5" data-build="auto" data-fx="left" data-i="1.5"><div class="core"><span class="cr">Content</span><div class="ds"><p class="d" data-lv="4">Detailed descriptions of employer’s responsibilities</p><p class="d" data-lv="3">Clear descriptions with some reflection on importance.</p><p class="d" data-lv="2">Basic descriptions; limited reflection on importance.</p><p class="d" data-lv="1">Incomplete or unclear descriptions; little or no reflection.</p></div></div></div><div class="card k5" data-build="auto" data-fx="left" data-i="1.8"><div class="core"><span class="cr">Reflection</span><div class="ds"><p class="d" data-lv="4">Insightful personal reflections showing deep awareness of employer’s responsibilities</p><p class="d" data-lv="3">Good reflections with some awareness of employer’s responsibilities.</p><p class="d" data-lv="2">Simple reflections with limited awareness.</p><p class="d" data-lv="1">Minimal or no personal reflections.</p></div></div></div><div class="card k5" data-build="auto" data-fx="left" data-i="2.1"><div class="core"><span class="cr">Consistency</span><div class="ds"><p class="d" data-lv="4">Journal entries are complete and submitted for all required days.</p><p class="d" data-lv="3">Most entries complete; minor omissions.</p><p class="d" data-lv="2">Some entries missing or incomplete.</p><p class="d" data-lv="1">Many entries missing or incomplete.</p></div></div></div><div class="card k5" data-build="auto" data-fx="left" data-i="2.4"><div class="core"><span class="cr">Clarity and Organization</span><div class="ds"><p class="d" data-lv="4">Writing is clear, well-organized, and easy to understand.</p><p class="d" data-lv="3">Writing is mostly clear and organized.</p><p class="d" data-lv="2">Writing is somewhat unclear or disorganized.</p><p class="d" data-lv="1">Writing is unclear and difficult to follow.</p></div></div></div></div>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+<section class="slide dark" data-fx="spark" data-transition="fade" data-section="Closing">
+<div class="frame">
+<div class="end">
+  <span class="eyebrow" data-build="auto" data-fx="rise" data-i="0" style="align-self:center"><i></i>Lesson 3 · My Career Advancement Plan</span>
+  <h2 class="mega" data-burst data-build="auto" data-fx="pop" data-i="1" data-title="Thank you">Thank <em>you!</em></h2>
+</div></div>
+<div class="foot"><span>LCS_3RD QTR_LESSON 3</span><span class="num"></span></div>
+<aside class="notes"></aside>
+</section>
+</div></div>
+<div class="bar"><div class="bar-fill" id="barfill"></div></div>
+<nav class="island" id="island" aria-label="Deck controls">
+  <button id="prev" aria-label="Previous (left arrow)"><svg class="ic " aria-hidden="true"><use href="#i-CaretLeft"/></svg></button>
+  <span class="counter" id="counter">1 / 34</span>
+  <button id="next" aria-label="Next (right arrow or space)"><svg class="ic " aria-hidden="true"><use href="#i-CaretRight"/></svg></button>
+  <span class="sep"></span>
+  <button id="slidesBtn" aria-label="All slides (G)"><svg class="ic " aria-hidden="true"><use href="#i-SquaresFour"/></svg></button>
+  <button id="notesBtn" aria-label="Speaker notes (N)"><svg class="ic " aria-hidden="true"><use href="#i-Note"/></svg></button>
+  <button id="fsBtn" aria-label="Fullscreen (F)"><svg class="ic " aria-hidden="true"><use href="#i-ArrowsOut"/></svg></button>
+</nav>
+<aside class="panel left" id="slidesPanel" aria-label="All slides"><div class="panel-head"><span>All slides</span><button id="slidesClose" aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-X"/></svg></button></div><div class="panel-body"><ul class="sorter" id="sorter"></ul></div></aside>
+<aside class="panel" id="notesPanel" aria-label="Speaker notes"><div class="panel-head"><span>Speaker notes</span><button id="notesClose" aria-label="Close"><svg class="ic " aria-hidden="true"><use href="#i-X"/></svg></button></div><div class="panel-body" id="notesBody"></div></aside>
+<div class="kbhint" id="kbhint">← → or click to advance · G all slides · F fullscreen</div>
+<script>
+(function () {
+  "use strict";
+  var root = document.documentElement;
+  var stage = document.getElementById("stage");
+  var wrap = document.getElementById("stageWrap");
+  var slides = Array.prototype.slice.call(stage.querySelectorAll(".slide"));
+  var N = slides.length, cur = -1;
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (id) { return document.getElementById(id); };
+
+  // ---------- setup ----------
+  slides.forEach(function (s, i) {
+    var num = s.querySelector(".num");
+    if (num) num.textContent = (i + 1) + " / " + N;
+    s.setAttribute("role", "group");
+    s.setAttribute("aria-roledescription", "slide");
+    s.setAttribute("aria-label", (i + 1) + " of " + N);
+    var els = Array.prototype.slice.call(s.querySelectorAll("[data-build]"));
+    els.forEach(function (e) { e.style.setProperty("--i", e.getAttribute("data-i") || 0); });
+    var groups = [];
+    els.forEach(function (e) {
+      var g = e.getAttribute("data-build");
+      if (g !== "auto" && groups.indexOf(+g) < 0) groups.push(+g);
+    });
+    groups.sort(function (a, b) { return a - b; });
+    s._groups = groups; s._els = els; s._step = 0; s.inert = true;
+  });
+  root.classList.add("js");
+
+  function fit() {
+    var s = Math.min(wrap.clientWidth / 1920, wrap.clientHeight / 1080);
+    stage.style.setProperty("--s", s.toFixed(4));
+    stage._scale = s;
+  }
+  window.addEventListener("resize", fit);
+  fit();
+
+  // ---------- builds ----------
+  function applyStep(s, withAuto) {
+    var limit = s._step === 0 ? -Infinity : s._groups[s._step - 1];
+    s._els.forEach(function (e) {
+      var g = e.getAttribute("data-build");
+      e.classList.toggle("shown", g === "auto" ? withAuto : (+g <= limit));
+    });
+    Array.prototype.forEach.call(s.querySelectorAll("[data-burst].shown:not(.burst-done)"), function (e) {
+      e.classList.add("burst-done");
+      setTimeout(function () { burstAt(e); }, 260);
+    });
+  }
+  function resetInteractive(s) {
+    Array.prototype.forEach.call(s.querySelectorAll(".flip.on, .ck.on, .rv.on"), function (f) { f.classList.remove("on"); f.setAttribute("aria-pressed", "false"); });
+    Array.prototype.forEach.call(s.querySelectorAll(".rv-all span"), function (x) { x.textContent = "Reveal all"; });
+    Array.prototype.forEach.call(s.querySelectorAll(".burst-done"), function (e) { e.classList.remove("burst-done"); });
+  }
+
+  // ---------- navigation ----------
+  var cleanup = null;
+  function go(n, dir, full) {
+    n = Math.max(0, Math.min(N - 1, n));
+    if (n === cur) return;
+    if (cleanup) cleanup();
+    var old = cur >= 0 ? slides[cur] : null, nw = slides[n];
+    dir = dir || (n > cur ? 1 : -1);
+    nw.classList.add("instant");
+    nw.classList.remove("entered");
+    resetInteractive(nw);
+    nw._step = full ? nw._groups.length : 0;
+    applyStep(nw, !!full);
+    void nw.offsetWidth;
+    nw.classList.remove("instant");
+    var type = old ? (nw.getAttribute("data-transition") || "fade") : "fade";
+    var enterC = "enter-" + type + (dir > 0 ? "-f" : "-b"), leaveC = "leave-" + type + (dir > 0 ? "-f" : "-b");
+    nw.classList.add("active", enterC); nw.style.zIndex = 2; nw.inert = false;
+    if (old) { old.classList.add(leaveC); old.style.zIndex = 1; old.inert = true; }
+    moveFx(nw);
+    var t1 = setTimeout(function () { nw.classList.add("entered"); if (!full) applyStep(nw, true); }, old ? 280 : 140);
+    var t2 = setTimeout(done, 1000);
+    function done() {
+      clearTimeout(t1); clearTimeout(t2);
+      nw.classList.remove(enterC);
+      if (!nw.classList.contains("entered")) { nw.classList.add("entered"); if (!full) applyStep(nw, true); }
+      if (old) { old.classList.remove("active", leaveC, "entered"); old.style.zIndex = ""; }
+      cleanup = null;
+    }
+    cleanup = done;
+    cur = n;
+    $("counter").textContent = (n + 1) + " / " + N;
+    $("barfill").style.transform = "scaleX(" + ((n + 1) / N) + ")";
+    try { history.replaceState(null, "", "#slide-" + (n + 1)); } catch (e) { /* ignore */ }
+    var notes = nw.querySelector(".notes");
+    $("notesBody").innerHTML = "<h4>" + (n + 1) + ". " + esc(titleOf(nw)) + "</h4>" + esc(notes ? notes.textContent : "");
+    markSorter();
+  }
+  function next() {
+    var s = slides[cur];
+    if (s._step < s._groups.length) { s._step++; applyStep(s, true); }
+    else if (cur < N - 1) go(cur + 1, 1);
+  }
+  function prev() {
+    var s = slides[cur];
+    if (s._step > 0) { s._step--; applyStep(s, true); }
+    else if (cur > 0) go(cur - 1, -1, true);
+  }
+  function esc(t) { return String(t).replace(/[&<>]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]; }); }
+  function titleOf(s) { var h = s.querySelector("[data-title]") || s.querySelector(".h2, .h1, .mega"); return h ? (h.getAttribute("data-title") || h.textContent).trim().replace(/\s+/g, " ") : "Slide"; }
+
+  // ---------- slide list ----------
+  var sorter = $("sorter");
+  (function () {
+    var html = "";
+    slides.forEach(function (s, i) {
+      var sec = s.getAttribute("data-section");
+      if (sec) html += '<li><span class="sec">' + esc(sec) + "</span></li>";
+      html += '<li><button data-to="' + i + '"><span class="no">' + (i + 1) + "</span><span>" + esc(titleOf(s)) + "</span></button></li>";
+    });
+    sorter.innerHTML = html;
+  })();
+  function markSorter() {
+    Array.prototype.forEach.call(sorter.querySelectorAll("button"), function (b) { b.classList.toggle("cur", +b.getAttribute("data-to") === cur); });
+  }
+  sorter.addEventListener("click", function (e) {
+    var b = e.target.closest("button[data-to]");
+    if (!b) return;
+    go(+b.getAttribute("data-to"));
+    if (window.innerWidth < 900) togglePanel("slidesPanel", false);
+  });
+
+  // ---------- panels and controls ----------
+  function togglePanel(id, force) {
+    var p = $(id), open = force === undefined ? !p.classList.contains("open") : force;
+    p.classList.toggle("open", open); p.inert = !open;
+  }
+  $("notesPanel").inert = true; $("slidesPanel").inert = true;
+  $("notesBtn").addEventListener("click", function () { togglePanel("notesPanel"); });
+  $("slidesBtn").addEventListener("click", function () { togglePanel("slidesPanel"); });
+  $("notesClose").addEventListener("click", function () { togglePanel("notesPanel", false); });
+  $("slidesClose").addEventListener("click", function () { togglePanel("slidesPanel", false); });
+  function fullscreen() {
+    if (document.fullscreenElement) { if (document.exitFullscreen) document.exitFullscreen().catch(function () {}); }
+    else if (root.requestFullscreen) root.requestFullscreen().catch(function () {});
+  }
+  $("fsBtn").addEventListener("click", fullscreen);
+  document.addEventListener("fullscreenchange", function () { setTimeout(fit, 60); });
+  $("prev").addEventListener("click", prev);
+  $("next").addEventListener("click", next);
+
+  document.addEventListener("keydown", function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    var t = e.target, tag = (t && t.tagName) || "";
+    if (t && (t.isContentEditable || tag === "INPUT" || tag === "TEXTAREA")) { if (e.key === "Escape") t.blur(); return; }
+    var onButton = tag === "BUTTON" || tag === "A";
+    switch (e.key) {
+      case "ArrowRight": case "PageDown": case "ArrowDown": next(); e.preventDefault(); break;
+      case " ": case "Enter": if (onButton) return; next(); e.preventDefault(); break;
+      case "ArrowLeft": case "PageUp": case "ArrowUp": case "Backspace": prev(); e.preventDefault(); break;
+      case "Home": go(0, -1); break;
+      case "End": go(N - 1, 1, true); break;
+      case "n": case "N": togglePanel("notesPanel"); break;
+      case "g": case "G": togglePanel("slidesPanel"); break;
+      case "f": case "F": fullscreen(); break;
+      case "Escape": togglePanel("notesPanel", false); togglePanel("slidesPanel", false); break;
+      default: return;
+    }
+    wake();
+  });
+
+  var INTERACTIVE = "button, a, label, .flip, .timer, .quiz, .rv, .ck, input, [contenteditable]";
+  var lastSwipe = 0, sx = 0, sy = 0;
+  wrap.addEventListener("click", function (e) {
+    if (e.target.closest(INTERACTIVE) || Date.now() - lastSwipe < 400) return;
+    next();
+  });
+  wrap.addEventListener("touchstart", function (e) { var t = e.changedTouches[0]; sx = t.clientX; sy = t.clientY; }, { passive: true });
+  wrap.addEventListener("touchend", function (e) {
+    if (e.target.closest("[contenteditable]")) return;
+    var t = e.changedTouches[0], dx = t.clientX - sx, dy = t.clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.4) { lastSwipe = Date.now(); if (dx < 0) next(); else prev(); }
+  }, { passive: true });
+
+  // ---------- tap toggles: flip cards, pick cards, reveal chips ----------
+  stage.addEventListener("click", function (e) {
+    var all = e.target.closest(".rv-all");
+    if (all) {
+      var chips = all.closest(".slide").querySelectorAll(".rv"), anyHidden = Array.prototype.some.call(chips, function (c) { return !c.classList.contains("on"); });
+      Array.prototype.forEach.call(chips, function (c) { c.classList.toggle("on", anyHidden); c.setAttribute("aria-pressed", anyHidden ? "true" : "false"); });
+      all.querySelector("span").textContent = anyHidden ? "Hide all" : "Reveal all";
+      return;
+    }
+    var f = e.target.closest(".flip, .ck, .rv");
+    if (!f) return;
+    var on = !f.classList.contains("on");
+    f.classList.toggle("on", on); f.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+
+  // ---------- activity timers ----------
+  Array.prototype.forEach.call(stage.querySelectorAll(".timer"), function (timer) {
+    var TOTAL = +timer.getAttribute("data-seconds") || 180, left = TOTAL, endAt = 0, iv = 0;
+    var prog = timer.querySelector(".prog"), digits = timer.querySelector(".digits"), btn = timer.querySelector(".t-start"), lbl = btn.querySelector(".lbl");
+    var C = 2 * Math.PI * 52;
+    function render() {
+      var s = Math.max(0, Math.ceil(left));
+      digits.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+      prog.style.strokeDashoffset = (C * (1 - left / TOTAL)).toFixed(2);
+    }
+    function stop() { clearInterval(iv); iv = 0; timer.classList.remove("running"); }
+    btn.addEventListener("click", function () {
+      if (iv) { stop(); lbl.textContent = "Resume"; return; }
+      if (left <= 0) left = TOTAL;
+      timer.classList.remove("done");
+      endAt = Date.now() + left * 1000;
+      timer.classList.add("running"); lbl.textContent = "Pause";
+      iv = setInterval(function () {
+        left = (endAt - Date.now()) / 1000;
+        if (left <= 0) { left = 0; stop(); timer.classList.add("done"); lbl.textContent = "Start"; }
+        render();
+      }, 200);
+      wake();
+    });
+    timer.querySelector(".t-reset").addEventListener("click", function () { stop(); left = TOTAL; timer.classList.remove("done"); lbl.textContent = "Start"; render(); });
+    render();
+  });
+
+  // ---------- quiz: one question at a time, tap an option to check it ----------
+  Array.prototype.forEach.call(stage.querySelectorAll(".quiz"), function (quiz) {
+    var qs = Array.prototype.slice.call(quiz.querySelectorAll(".qz")), dots = quiz.querySelectorAll(".qdots i"), at = 0;
+    function show(i) {
+      at = Math.max(0, Math.min(qs.length - 1, i));
+      qs.forEach(function (q, k) { q.classList.toggle("on", k === at); });
+      Array.prototype.forEach.call(dots, function (d, k) { d.classList.toggle("on", k === at); d.classList.toggle("seen", qs[k].classList.contains("answered")); });
+      quiz.querySelector(".qprev").disabled = at === 0;
+      quiz.querySelector(".qnext").disabled = at === qs.length - 1;
+    }
+    qs.forEach(function (q) {
+      q.addEventListener("click", function (e) {
+        var o = e.target.closest(".opt");
+        if (!o || q.classList.contains("answered")) return;
+        q.classList.add("answered");
+        var ok = q.querySelector(".opt[data-ok]");
+        if (ok) { if (!o.hasAttribute("data-ok")) o.classList.add("wrong"); ok.classList.add("right"); }
+        else o.classList.add("pick");
+        show(at);
+      });
+    });
+    quiz.querySelector(".qprev").addEventListener("click", function () { show(at - 1); });
+    quiz.querySelector(".qnext").addEventListener("click", function () { show(at + 1); });
+    quiz.querySelector(".qreset").addEventListener("click", function () {
+      qs.forEach(function (q) { q.classList.remove("answered"); Array.prototype.forEach.call(q.querySelectorAll(".opt"), function (o) { o.classList.remove("right", "wrong", "pick"); }); });
+      show(0);
+    });
+    show(0);
+  });
+
+  // ---------- scrambled letters fly into the answer when their build step shows ----------
+  function flipLetters(box, key) {
+    var tiles = Array.prototype.slice.call(box.children), sc = stage._scale || 1;
+    var before = tiles.map(function (t) { return t.getBoundingClientRect(); });
+    tiles.slice().sort(function (a, b) { return +a.getAttribute(key) - +b.getAttribute(key); }).forEach(function (t) { box.appendChild(t); });
+    if (reduce) return;
+    tiles.forEach(function (t, i) {
+      var a = before[i], b = t.getBoundingClientRect();
+      t.style.transition = "none";
+      t.style.transform = "translate(" + ((a.left - b.left) / sc) + "px," + ((a.top - b.top) / sc) + "px)";
+    });
+    box.offsetWidth;
+    tiles.forEach(function (t, i) {
+      t.style.transition = "transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) " + (i * 60) + "ms";
+      t.style.transform = "";
+    });
+  }
+  Array.prototype.forEach.call(stage.querySelectorAll(".scr"), function (scr) {
+    var box = scr.querySelector(".letters"), solved = false;
+    new MutationObserver(function () {
+      var on = scr.classList.contains("shown");
+      if (on === solved) return;
+      solved = on;
+      scr.classList.toggle("solved", on);
+      flipLetters(box, on ? "data-to" : "data-from");
+    }).observe(scr, { attributes: true, attributeFilter: ["class"] });
+  });
+
+  // ---------- rubric: tap a level to show its descriptors ----------
+  stage.addEventListener("click", function (e) {
+    var bt = e.target.closest(".lv-btn");
+    if (!bt) return;
+    var box = bt.closest(".rubric, .tabbox");
+    box.setAttribute("data-lv", bt.getAttribute("data-lv"));
+    Array.prototype.forEach.call(box.querySelectorAll(".lv-btn"), function (x) { x.setAttribute("aria-pressed", x === bt ? "true" : "false"); });
+  });
+
+  // ---------- peso amounts count up when their build step shows ----------
+  Array.prototype.forEach.call(stage.querySelectorAll(".count[data-to]"), function (el) {
+    var to = +el.getAttribute("data-to"), host = el.closest("[data-build]") || el, raf2 = 0, was = false;
+    function fmt(v) { return Math.round(v).toLocaleString("en-US"); }
+    function run() {
+      cancelAnimationFrame(raf2);
+      if (reduce) { el.textContent = fmt(to); return; }
+      var t0 = performance.now(), dur = 1500;
+      (function step(now) {
+        var p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 4);
+        el.textContent = fmt(to * k);
+        if (p < 1) raf2 = requestAnimationFrame(step);
+      })(t0);
+    }
+    el.textContent = fmt(to);
+    new MutationObserver(function () {
+      var on = host.classList.contains("shown");
+      if (on && !was && !host.closest(".slide").classList.contains("instant")) run();
+      if (!on) { cancelAnimationFrame(raf2); el.textContent = fmt(to); }
+      was = on;
+    }).observe(host, { attributes: true, attributeFilter: ["class"] });
+  });
+
+  // ---------- particle field on dark slides ----------
+  var fx = document.createElement("canvas");
+  fx.className = "fx"; fx.width = 1920; fx.height = 1080; fx.setAttribute("aria-hidden", "true");
+  var ctx = fx.getContext("2d"), mode = "none", parts = [], bursts = [], raf = 0;
+  var HUES = { dust: [34, 42, 8], mist: [150, 255, 170, 42], spark: [18, 175, 255, 42] };
+  var BURST = (stage.getAttribute("data-burst") || "30,25").split(",").map(Number);
+  function spawn(m, initial) {
+    var hs = HUES[m] || [40], big = m === "mist";
+    return { x: Math.random() * 1920, y: initial ? Math.random() * 1080 : 1090, vy: -(0.1 + Math.random() * (big ? 0.3 : 0.45)), vx: (Math.random() - 0.5) * 0.28,
+      r: big ? 2 + Math.random() * 5 : 1 + Math.random() * 2.4, ph: Math.random() * 6.28, hue: hs[Math.floor(Math.random() * hs.length)] + Math.random() * 8, a: big ? 0.12 + Math.random() * 0.22 : 0.22 + Math.random() * 0.4 };
+  }
+  function setMode(m) {
+    mode = reduce ? "none" : m;
+    parts = [];
+    var count = mode === "dust" || mode === "spark" ? 70 : mode === "mist" ? 46 : 0;
+    for (var i = 0; i < count; i++) parts.push(spawn(mode, true));
+    if (!raf && (parts.length || bursts.length)) raf = requestAnimationFrame(tick);
+    if (!parts.length && !bursts.length) ctx.clearRect(0, 0, 1920, 1080);
+  }
+  function tick() {
+    ctx.clearRect(0, 0, 1920, 1080);
+    ctx.globalCompositeOperation = "lighter";
+    parts.forEach(function (p, i) {
+      p.ph += 0.025; p.x += p.vx + Math.sin(p.ph) * 0.3; p.y += p.vy;
+      if (p.y < -30) parts[i] = spawn(mode, false);
+      var flick = 0.7 + 0.3 * Math.sin(p.ph);
+      var g = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 4);
+      var col = "hsla(" + p.hue + "," + (mode === "mist" ? "70%,72%," : "85%,74%,");
+      g.addColorStop(0, col + (p.a * flick) + ")"); g.addColorStop(1, col + "0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 4, 0, 6.2832); ctx.fill();
+    });
+    bursts = bursts.filter(function (b) { return b.life < 110; });
+    bursts.forEach(function (b) {
+      b.life++; b.vx *= 0.965; b.vy *= 0.965; b.vy += 0.03; b.x += b.vx; b.y += b.vy;
+      var a = Math.max(0, 1 - b.life / 110);
+      var g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r * 3);
+      g.addColorStop(0, "hsla(" + b.hue + ",90%,66%," + a + ")"); g.addColorStop(1, "hsla(" + b.hue + ",90%,66%,0)");
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(b.x, b.y, b.r * 3, 0, 6.2832); ctx.fill();
+    });
+    ctx.globalCompositeOperation = "source-over";
+    raf = (parts.length || bursts.length) && !document.hidden ? requestAnimationFrame(tick) : 0;
+  }
+  function burstAt(el) {
+    if (reduce) return;
+    var sr = stage.getBoundingClientRect(), r = el.getBoundingClientRect(), k = stage._scale || 1;
+    var x = (r.left + r.width / 2 - sr.left) / k, y = (r.top + r.height / 2 - sr.top) / k;
+    for (var i = 0; i < 160; i++) {
+      var a = Math.random() * 6.2832, v = 3 + Math.random() * 14;
+      bursts.push({ x: x, y: y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, r: 2 + Math.random() * 4, hue: BURST[0] + Math.random() * BURST[1], life: 0 });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  function moveFx(s) {
+    s.insertBefore(fx, s.firstChild);
+    setMode(s.getAttribute("data-fx") || "none");
+  }
+  document.addEventListener("visibilitychange", function () { if (!document.hidden && !raf && (parts.length || bursts.length)) raf = requestAnimationFrame(tick); });
+
+  // ---------- idle controls, hint, wake lock ----------
+  var island = $("island"), idleT = 0;
+  function poke() {
+    island.classList.remove("idle"); clearTimeout(idleT);
+    idleT = setTimeout(function () { if (!island.matches(":hover") && !document.querySelector(".panel.open")) island.classList.add("idle"); }, 3200);
+  }
+  ["mousemove", "touchstart", "keydown"].forEach(function (ev) { document.addEventListener(ev, poke, { passive: true }); });
+  poke();
+  setTimeout(function () { var h = $("kbhint"); if (h) h.classList.add("gone"); }, 6000);
+  var lock = null;
+  function wake() {
+    if (lock || !navigator.wakeLock || document.visibilityState !== "visible") return;
+    navigator.wakeLock.request("screen").then(function (l) { lock = l; l.addEventListener("release", function () { lock = null; }); }).catch(function () {});
+  }
+  document.addEventListener("click", wake);
+
+  var m = /slide-(\d+)/.exec(location.hash || "");
+  go(m ? Math.max(0, Math.min(N - 1, +m[1] - 1)) : 0, 1);
+})();
+
+</script>
+</body>
+</html>
